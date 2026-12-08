@@ -2013,10 +2013,13 @@
 	/* お気に入りの設定（プリセット）
 	 * 中身はデータ（設定の名前と値）だけ。読み込むときは、schema.js にある項目・型だけを受け取り、
 	 * 範囲や選べる値は set() → AV.normalize で直す（プラグインに送るときは、さらにC++側で検査される）。
-	 * 中央の画像（PCの中のファイルの場所）・大きさ・音声ソース・自分の色は含めない。 */
+	 * 中央の画像（PCの中のファイルの場所）・大きさ・音声ソースは含めない。
+	 * 自分の色（ucolor1〜6）は含める（2026-12-08 OLTO）。入っている色だけを書き、読み込むときも入っている色だけ置き換える
+	 * （自分の色が無いファイル・前のお気に入りを読み込んでも、今の自分の色は消えない）。 */
 	const PRESET_KEY = 'av-presets';
 	const PRESET_SKIP = ['image', 'izoom', 'ix', 'iy'];
-	const PRESET_KEYS = AV.SCHEMA.filter((k) => k.page !== false && !PRESET_SKIP.includes(k.key)).map((k) => k.key);
+	const PRESET_MINE = ['ucolor1', 'ucolor2', 'ucolor3', 'ucolor4', 'ucolor5', 'ucolor6'];
+	const PRESET_KEYS = AV.SCHEMA.filter((k) => (k.page !== false || PRESET_MINE.includes(k.key)) && !PRESET_SKIP.includes(k.key)).map((k) => k.key);
 	let presets = [];
 	try { presets = JSON.parse(localStorage.getItem(PRESET_KEY) || '[]'); } catch (e) {}
 	if (!Array.isArray(presets)) presets = [];
@@ -2029,11 +2032,11 @@
 			if (!(key in v)) continue;
 			const k = AV.SCHEMA_BY_KEY[key], x = v[key];
 			const ok = k.type === 'bool' ? typeof x === 'boolean' : k.type === 'number' || k.type === 'int' ? typeof x === 'number' && isFinite(x) : typeof x === 'string' && x.length <= 64;
-			if (ok) out[key] = x;
+			if (ok && !(PRESET_MINE.includes(key) && !x)) out[key] = x; // 空の自分の色は持たない（今の自分の色を消さない）
 		}
 		return out;
 	}
-	const currentPreset = () => Object.fromEntries(PRESET_KEYS.map((k) => [k, opts[k]]));
+	const currentPreset = () => Object.fromEntries(PRESET_KEYS.filter((k) => !(PRESET_MINE.includes(k) && !opts[k])).map((k) => [k, opts[k]]));
 	const presetName = (n) => String(n || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 20);
 	function renderPresets() {
 		const box = $('presets');
