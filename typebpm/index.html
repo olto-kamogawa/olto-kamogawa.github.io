@@ -643,6 +643,9 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .lsNum,.ampNum,#fxMinus,#fxPlus,.thHost span,.bpmBox .u,#srcDesk,.lgSelect textarea,.lgCtl textarea,.lgCtl input{color:var(--k-ink)!important}
 .drop span{color:#7a8090!important}
 [aria-label="色の種類"] b,[aria-label="色の種類"] small{color:var(--k-ink)!important}
+@media(min-width:601px){.fxRow:has([aria-label="色の種類"]) .fxL{padding-top:14px!important;align-self:start!important}}
+.fxRow:has([aria-label="色の種類"]) .lgTabs button{min-width:104px!important}
+#fxColPop .fxPal{max-height:none!important;overflow:visible!important}
 /* popovers & modal: plain white surfaces */
 .fxPop,.mbox{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px -8px rgba(0,0,0,.25)!important;transform-origin:top center;animation:lgPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lgPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -2880,6 +2883,22 @@ if(go){const w=document.createElement('div');w.className='goWrap';go.parentNode.
  LiquidGlass.layer(go,{material:'clear',tint:.18});
  {const sum=document.querySelector('.lcol .sum'),home=w.previousElementSibling;const place=()=>{if(!sum)return;if(innerWidth>=1001){if(sum.nextElementSibling!==w)sum.after(w)}else if(home&&home.nextElementSibling!==w)home.after(w)};place();addEventListener('resize',place)}}
 document.querySelectorAll('#xGo').forEach(b=>{b.innerHTML='<span class="xGoL">'+b.textContent+'</span>';LiquidGlass.layer(b,{material:'tinted'})});
+{// 配色を自動で作る: open the panel next to its button, below if it fits, else above; never outside the visible area
+ const pop=document.getElementById('fxColPop'),btn=document.getElementById('fxPreBtn');
+ if(pop&&btn){const scP=e=>{for(let n=e.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+1)return n}return null};
+  const place=()=>{if(pop.hidden)return;const host=pop.offsetParent;if(!host)return;
+   pop.style.maxHeight='';pop.style.overflowY='';pop.style.bottom='auto';
+   const sc=scP(pop),vr=sc?sc.getBoundingClientRect():{top:0,bottom:innerHeight};let top=Math.max(vr.top,0)+8,bot=Math.min(vr.bottom,innerHeight)-8;
+   // things pinned to the screen (the phone layout keeps the preview and export bar stuck) also hide the panel
+   for(const el of document.querySelectorAll('body *')){if(el.contains(pop)||pop.contains(el))continue;const ps=getComputedStyle(el).position;if(ps!=='sticky'&&ps!=='fixed')continue;const r=el.getBoundingClientRect();if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight||r.width<innerWidth*.5&&innerWidth>600)continue;if(r.top<=innerHeight*.25&&r.bottom<innerHeight*.6)top=Math.max(top,r.bottom+8);else if(r.bottom>=innerHeight*.75&&r.top>innerHeight*.4)bot=Math.min(bot,r.top-8)}
+   const hr=host.getBoundingClientRect(),br=btn.getBoundingClientRect(),h=pop.scrollHeight,gap=6;
+   const below=bot-(br.bottom+gap),above=(br.top-gap)-top;let y;
+   if(h<=below)y=br.bottom+gap;else if(h<=above)y=br.top-gap-h;
+   else if(Math.max(below,above)>=160){const dn=below>=above,m=dn?below:above;pop.style.maxHeight=m+'px';pop.style.overflowY='auto';y=dn?br.bottom+gap:top}
+   else if(h>bot-top){pop.style.maxHeight=(bot-top)+'px';pop.style.overflowY='auto';y=top}else y=Math.min(Math.max(br.bottom+gap,top),bot-h)
+   pop.style.top=(y-hr.top)+'px'};
+  new MutationObserver(()=>requestAnimationFrame(place)).observe(pop,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',place);document.addEventListener('scroll',place,true)}}
 {// the export dialog opens/closes over the clear-glass export button: re-take its backdrop picture once the dim is gone (a stale picture left it grey)
  const dlg=document.getElementById('xDlg');if(dlg){const kick=()=>[30,180,450,900].forEach(t=>setTimeout(()=>dispatchEvent(new Event('resize')),t));new MutationObserver(kick).observe(dlg,{attributes:true,attributeFilter:['hidden','class','style']})}}
 {// export progress: the run button fills with light like liquid rising in the glass
