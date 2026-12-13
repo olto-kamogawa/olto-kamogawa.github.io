@@ -1081,7 +1081,7 @@ function drawTile(T,b,o={}){
 
 
 const CHOSEN=[101, 1, 2, 4, 8, 9, 10, 11, 15, 16, 18, 19, 20, 22, 23, 24, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 47, 49, 51, 52, 53, 54, 55, 63, 67, 73, 76, 78, 80, 81, 83, 84, 88, 89, 90, 95, 96, 99];
-const S={text:'TYPE BPM',bpm:120,pat:1,amp:100,speed:1,meter:4,pop:true,font:'Dela Gothic One',click:false,weight:400,ls:0,ampV:3,colMode:'preset',pal:'カラフル',mono:'#ffffff',cols:['#ff2d6f','#ffd60a','#4dd2ff','#7dff6a']};
+const S={text:'TYPE BPM',bpm:120,pat:101,amp:100,speed:1,meter:4,pop:true,font:'Dela Gothic One',click:false,weight:400,ls:0,ampV:3,colMode:'preset',pal:'カラフル',mono:'#ffffff',cols:['#ff2d6f','#ffd60a','#4dd2ff','#7dff6a']};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hanemoji')||'{}'))}catch(e){}if(S.text==='ぴょんぴょんBEAT!')S.text='TYPE BPM';
 if(!CHOSEN.includes(+S.pat))S.pat=CHOSEN[0];S.pat=+S.pat;if(![0.5,1,2].includes(+S.speed))S.speed=1;
 try{const o=JSON.parse(localStorage.getItem('hanemoji')||'{}');if(o.amp!=null&&o.ampV!==3)S.amp=o.ampV===2?(+o.amp)*10:Math.round((+o.amp)/60*100)}catch(e){}S.ampV=3;S.amp=Math.max(0,Math.min(200,Math.round(+S.amp)));
