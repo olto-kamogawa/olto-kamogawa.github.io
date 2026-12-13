@@ -528,7 +528,7 @@ label[for=amp][hidden]{display:none!important}
 /* ===== Liquid Glass skin v3 — follows liquidglass.onemorethink.dev/docs/layout
    Plain panels, glass only on the controls. Light neutral page (#fbfbfc), stage grey panels (#ececee),
    Geist + Japanese fallback, ink #0b0b0c, kit blue accent on sliders, one tinted primary button. */
-:root{--k-bg:#fbfbfc;--k-stage:#ececee;--k-ink:#0b0b0c;--k-mute:#6b6b72;--k-line:rgba(0,0,0,.08);--k-r:16px;--y:#0b0b0c;--lime:#0b0b0c}
+:root{--k-bg:#fbfbfc;--k-stage:#ececee;--k-ink:#262d3b;--k-mute:#6a7183;--k-line:rgba(0,0,0,.08);--k-r:16px;--y:#0b0b0c;--lime:#0b0b0c}
 html{background:var(--k-bg)!important}body{background:transparent!important}
 body::before,body::after,html::before,html::after{display:none!important}
 body{color:var(--k-ink)!important;font-family:Geist,"Noto Sans JP","Hiragino Sans","Zen Kaku Gothic New",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
@@ -636,7 +636,13 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .mbox #xGo.xBusy::after{opacity:1}
 .mbox #xGo.xBusy::before{content:attr(data-pct);position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:2;font:700 12px/1 Geist,sans-serif;color:rgba(255,255,255,.9)}
 .mbox #xGo{padding-left:62px!important;padding-right:62px!important}
-#sm2 .smEn{margin-left:16px;color:rgba(0,0,0,.42)}
+#sm2 .smEn{margin-left:16px;color:rgba(38,45,59,.5)}
+.text-neutral-900{color:#262d3b!important}.text-neutral-800{color:#323a4a!important}.text-neutral-700{color:#424a5c!important}.text-neutral-600{color:#596174!important}.text-neutral-500{color:#787f90!important}
+.sum b,.sum span:not(.smEn),.sum h3{color:var(--k-ink)!important}
+.hint{color:#7a8090!important}
+.lsNum,.ampNum,#fxMinus,#fxPlus,.thHost span,.bpmBox .u,#srcDesk,.lgSelect textarea,.lgCtl textarea,.lgCtl input{color:var(--k-ink)!important}
+.drop span{color:#7a8090!important}
+[aria-label="色の種類"] b,[aria-label="色の種類"] small{color:var(--k-ink)!important}
 /* popovers & modal: plain white surfaces */
 .fxPop,.mbox{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px -8px rgba(0,0,0,.25)!important;transform-origin:top center;animation:lgPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lgPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -659,7 +665,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .goWrap>canvas.goBg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .goWrap .go.big{width:100%;margin:0!important;background:rgba(185,213,255,.3)!important;--glass-tint:#b9d5ff;color:var(--k-ink)!important;min-height:64px;font-weight:700!important;font-size:18px!important;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px #fff}
 .goWrap .go.big>*{position:relative;z-index:1}
-.goWrap .go.big span{color:#3a3a40!important}
+.goWrap .go.big span{color:#3a4254!important}
 .goWrap .go.big svg{color:var(--k-ink)}
 
 .fmts button[aria-checked=true] b,.pats button[aria-pressed=true] span{color:inherit!important}
