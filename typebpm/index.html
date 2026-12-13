@@ -646,6 +646,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 @media(min-width:601px){.fxRow:has([aria-label="色の種類"]) .fxL{padding-top:14px!important;align-self:start!important}}
 .fxRow:has([aria-label="色の種類"]) .lgTabs button{min-width:104px!important}
 #fxColPop .fxPal{max-height:none!important;overflow:visible!important}
+.fxUpNote{margin:6px 8px 4px;font-size:12px;line-height:1.6;color:var(--k-mute)}
 /* popovers & modal: plain white surfaces */
 .fxPop,.mbox{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px -8px rgba(0,0,0,.25)!important;transform-origin:top center;animation:lgPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lgPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -1612,7 +1613,7 @@ function list(){const q=$('fxQ').value.trim().toLowerCase(),c=$('fxCat').value;c
   items.forEach(f=>{n++;const b=document.createElement('button');b.type='button';b.dataset.f=f;b.setAttribute('role','option');b.setAttribute('aria-selected',f===S.font);
    b.innerHTML=`<span class="nm"></span><span class="sm"></span>`;b.querySelector('.nm').textContent=fname(f);b.querySelector('.sm').textContent='SAMPLE sample さんぷる サンプル';
    b.style.fontFamily='"'+f+'",sans-serif';L.appendChild(b);io.observe(b)});
-  if(k==='up'){if(!items.length){const p=document.createElement('p');p.className='fxE';p.textContent='まだ読み込んだフォントはありません。';L.appendChild(p)}const u=document.createElement('button');u.type='button';u.className='fxUpBtn';u.innerHTML='<b>＋ フォントファイルを選ぶ</b><small>.ttf / .otf / .woff / .woff2（ここにドロップしてもOK）</small>';u.addEventListener('click',()=>$('fontFile').click());L.appendChild(u)}});
+  if(k==='up'){if(!items.length){const p=document.createElement('p');p.className='fxE';p.textContent='まだ読み込んだフォントはありません。';L.appendChild(p)}const u=document.createElement('button');u.type='button';u.className='fxUpBtn';u.innerHTML='<b>＋ フォントファイルを選ぶ</b><small>.ttf / .otf / .woff / .woff2（ここにドロップしてもOK）</small>';u.addEventListener('click',()=>$('fontFile').click());L.appendChild(u);const un=document.createElement('p');un.className='fxUpNote';un.textContent='アップロードしたフォントはブラウザ内のみで使用し、サーバーには送信・保存されません。';L.appendChild(un)}});
  fx.querySelectorAll('.fxTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c));
  if(!n&&q){const p=document.createElement('p');p.className='fxE';p.textContent='見つかりませんでした。Googleフォントなら下の「名前で追加」から読み込めます。';L.appendChild(p)}}
 $('fxQ').addEventListener('input',list);$('fxCat').addEventListener('change',list);
