@@ -1544,7 +1544,7 @@ const s3=sec('st3',2,'フォントと色を選ぶ','書体・太さ・文字の�
 const s4=sec('st4',4,'テンポ（BPM）を決める','文字を動かすテンポを設定します。お手持ちの音楽ファイルからテンポを判定することもできます。');
 s4.appendChild(document.querySelector('.transport'));
 {const sp=document.createElement('div');sp.className='spd';sp.innerHTML='<h3>動きの速さ</h3><p class="hint">BPMはそのままで、動きだけを倍速・ゆっくりにします。</p>';sp.appendChild(SPD);s4.appendChild(sp);SPL.remove()}
-const kh=document.createElement('p');kh.className='hint';kh.innerHTML='<kbd>Enter</kbd> キーを押すと、その瞬間を拍の頭にそろえます。';s4.appendChild(kh);
+
 {const lf=document.querySelector('.left');lf.style.display='none';document.body.appendChild(lf)}document.querySelector('aside.side').remove();
 m.appendChild(L);m.appendChild(RC);m.className='studio2';
 // audio box always open
