@@ -52,6 +52,14 @@
 		};
 	}
 	function ev(name, p) { gtag('event', name, p || {}); }
+	// 書き出しの記録をDKのスプレッドシートにも1行ずつ残す（Apps Script の受け口。URLは index.html の data-log）
+	var logUrl = me.dataset.log || '';
+	function rawLog(p) {
+		if (!/^https:\/\/script\.google\.com\//.test(logUrl)) return;
+		var d = { k: 'typebpm1', lang: (navigator.language || '').slice(0, 10) };
+		for (var k in p) d[k] = p[k];
+		try { fetch(logUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }); } catch (e) {}
+	}
 
 	// 書き出しの結果（画面のメッセージで判断する）
 	var last = '';
@@ -63,7 +71,7 @@
 			if (t === last) return;
 			last = t;
 			var fmt = /WebM/.test(t) ? 'webm' : /PNG/.test(t) ? 'png' : /GIF/.test(t) ? 'gif' : '';
-			if (/保存しました/.test(t)) { var p = settings(); p.format = fmt; ev('tb_export', p); }
+			if (/保存しました/.test(t)) { var p = settings(); p.format = fmt; ev('tb_export', p); rawLog(p); }
 			else if (/失敗|できませんでした|対応していません/.test(t)) ev('tb_export_fail', { reason: t.slice(0, 40) });
 			else if (/キャンセル/.test(t)) ev('tb_export_cancel');
 		}).observe(m, { childList: true, characterData: true, subtree: true });
