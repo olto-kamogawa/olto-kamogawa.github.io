@@ -1,0 +1,98 @@
+/* TYPE BPM（oltostudio.jp/typebpm/）のアクセス解析（Google アナリティクス 4）
+ * ・Sound Visualizer のデモと同じ GA4 のIDを使う（index.html の data-ga）。アーティファクト版には入れない
+ * ・人数・滞在時間は GA4 が自動で数える。ここでは操作を tb_ で始まる名前で記録する
+ * ・入力した文字そのもの、読み込んだフォントや音声のファイル名・中身は送らない
+ *   （文字は「何文字か」「どの種類の文字か」だけ）
+ * ・説明ページ：https://oltostudio.jp/privacy/ */
+(function () {
+	var me = document.currentScript, id = me && me.dataset.ga;
+	if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
+	window.dataLayer = window.dataLayer || [];
+	function gtag() { window.dataLayer.push(arguments); }
+	window.gtag = gtag;
+	gtag('js', new Date());
+	gtag('config', id);
+	var s = document.createElement('script');
+	s.async = true;
+	s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+	document.head.appendChild(s);
+
+	var $ = function (i) { return document.getElementById(i); };
+	function st() { try { return JSON.parse(localStorage.getItem('hanemoji') || '{}'); } catch (e) { return {}; } }
+	function kinds(t) { // 文字の種類だけ（中身は送らない）
+		var k = [];
+		if (/[぀-ゟ]/.test(t)) k.push('hira');
+		if (/[゠-ヿ]/.test(t)) k.push('kata');
+		if (/[一-鿿]/.test(t)) k.push('kanji');
+		if (/[A-Za-z]/.test(t)) k.push('latin');
+		if (/[0-9]/.test(t)) k.push('num');
+		if (/[^぀-ヿ一-鿿A-Za-z0-9\s]/.test(t)) k.push('symbol');
+		return k.join('+') || 'none';
+	}
+	function motion() { var m = $('sm2'); return m ? (m.textContent.match(/^\d{3}/) || [''])[0] : ''; }
+	function sel(e) { return e ? String(e.value) : ''; }
+	function settings() {
+		var S = st(), t = String(S.text || '').trim(), font = String(S.font || '');
+		var q = document.querySelector('#qs [aria-pressed=true],#qs [aria-checked=true]');
+		return {
+			motion: motion(),
+			font: /^User /.test(font) ? '(upload)' : font.slice(0, 60),
+			weight: S.weight || '',
+			color_mode: S.colMode || '',
+			bpm: Math.round(+S.bpm || 0),
+			meter: S.meter || '',
+			speed: S.speed || '',
+			amp: S.amp, ls: S.ls,
+			text_len: Array.from(t).length,
+			text_kind: kinds(t),
+			res: sel($('xRes')), fps: sel($('xFps')), beats: sel($('xBeats')),
+			bg: sel($('xBg')) || 'transparent',
+			quality: q ? (q.dataset.q || q.textContent.trim().slice(0, 12)) : ''
+		};
+	}
+	function ev(name, p) { gtag('event', name, p || {}); }
+
+	// 書き出しの結果（画面のメッセージで判断する）
+	var last = '';
+	function watchMsg() {
+		var m = $('xMsg');
+		if (!m) return;
+		new MutationObserver(function () {
+			var t = m.textContent;
+			if (t === last) return;
+			last = t;
+			var fmt = /WebM/.test(t) ? 'webm' : /PNG/.test(t) ? 'png' : /GIF/.test(t) ? 'gif' : '';
+			if (/保存しました/.test(t)) { var p = settings(); p.format = fmt; ev('tb_export', p); }
+			else if (/失敗|できませんでした|対応していません/.test(t)) ev('tb_export_fail', { reason: t.slice(0, 40) });
+			else if (/キャンセル/.test(t)) ev('tb_export_cancel');
+		}).observe(m, { childList: true, characterData: true, subtree: true });
+	}
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest && e.target.closest('button');
+		if (!b) return;
+		if (b.id === 'xOpen' || (b.classList.contains('go') && b.classList.contains('big'))) ev('tb_export_open');
+		else if (b.id === 'srcDesk') ev('tb_audio', { src: 'desktop' });
+	}, true);
+	document.addEventListener('change', function (e) {
+		var t = e.target;
+		if (t.id === 'file') ev('tb_audio', { src: 'file' });
+		else if (t.id === 'fontFile') ev('tb_font_upload'); // ファイル名は送らない
+	}, true);
+
+	// ページ下に解析の説明へのリンクを小さく出す
+	function note() {
+		watchMsg();
+		var f = document.querySelector('footer p');
+		if (!f || $('gaNote')) return;
+		var a = document.createElement('a');
+		a.id = 'gaNote';
+		a.href = 'https://oltostudio.jp/privacy/';
+		a.target = '_blank';
+		a.rel = 'noopener';
+		a.textContent = 'アクセス解析について';
+		a.style.cssText = 'margin-left:12px;color:inherit;text-decoration:underline;';
+		f.appendChild(a);
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', note);
+	else note();
+})();
