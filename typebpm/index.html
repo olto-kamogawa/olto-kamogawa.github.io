@@ -528,7 +528,7 @@ label[for=amp][hidden]{display:none!important}
 /* ===== Liquid Glass skin v3 — follows liquidglass.onemorethink.dev/docs/layout
    Plain panels, glass only on the controls. Light neutral page (#fbfbfc), stage grey panels (#ececee),
    Geist + Japanese fallback, ink #0b0b0c, kit blue accent on sliders, one tinted primary button. */
-:root{--k-bg:#fbfbfc;--k-stage:#ececee;--k-ink:#0b0b0c;--k-mute:#6b6b72;--k-line:rgba(0,0,0,.08);--k-r:16px;--y:#0b0b0c;--lime:#0b0b0c}
+:root{--k-bg:#fbfbfc;--k-stage:#ececee;--k-ink:#262d3b;--k-mute:#6a7183;--k-line:rgba(0,0,0,.08);--k-r:16px;--y:#0b0b0c;--lime:#0b0b0c}
 html{background:var(--k-bg)!important}body{background:transparent!important}
 body::before,body::after,html::before,html::after{display:none!important}
 body{color:var(--k-ink)!important;font-family:Geist,"Noto Sans JP","Hiragino Sans","Zen Kaku Gothic New",system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
@@ -625,7 +625,7 @@ body{color:var(--k-ink)!important;font-family:Geist,"Noto Sans JP","Hiragino San
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.4 Geist,sans-serif;letter-spacing:.08em;color:var(--k-mute)!important}
 
-@media(min-width:1001px){.lcol,.left,.rcol{overflow-x:hidden!important}.lcol .goWrap{position:sticky;bottom:0;z-index:6;padding:10px 28px!important}.lcol .goWrap .go.big{position:relative!important;top:auto!important;box-shadow:none!important}}
+@media(min-width:1001px){.lcol,.left,.rcol{overflow-x:hidden!important}.lcol,.rcol{position:relative}.lcol .goWrap{position:sticky;bottom:0;z-index:6;padding:10px 28px!important}.lcol .goWrap .go.big{position:relative!important;top:auto!important;box-shadow:none!important}}
 
 /* export progress fill */
 .mbox #xGo{isolation:isolate;overflow:visible}
@@ -636,7 +636,16 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .mbox #xGo.xBusy::after{opacity:1}
 .mbox #xGo.xBusy::before{content:attr(data-pct);position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:2;font:700 12px/1 Geist,sans-serif;color:rgba(255,255,255,.9)}
 .mbox #xGo{padding-left:62px!important;padding-right:62px!important}
-#sm2 .smEn{margin-left:16px;color:rgba(0,0,0,.42)}
+#sm2 .smEn{margin-left:16px;color:rgba(38,45,59,.5)}
+.text-neutral-900{color:#262d3b!important}.text-neutral-800{color:#323a4a!important}.text-neutral-700{color:#424a5c!important}.text-neutral-600{color:#596174!important}.text-neutral-500{color:#787f90!important}
+.sum b,.sum span:not(.smEn),.sum h3{color:var(--k-ink)!important}
+.hint{color:#7a8090!important}
+.lsNum,.ampNum,#fxMinus,#fxPlus,.thHost span,.bpmBox .u,#srcDesk,.lgSelect textarea,.lgCtl textarea,.lgCtl input{color:var(--k-ink)!important}
+.drop span{color:#7a8090!important}
+[aria-label="色の種類"] b,[aria-label="色の種類"] small{color:var(--k-ink)!important}
+@media(min-width:601px){.fxRow:has([aria-label="色の種類"]) .fxL{padding-top:14px!important;align-self:start!important}}
+.fxRow:has([aria-label="色の種類"]) .lgTabs button{min-width:104px!important}
+#fxColPop .fxPal{max-height:none!important;overflow:visible!important}
 /* popovers & modal: plain white surfaces */
 .fxPop,.mbox{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px -8px rgba(0,0,0,.25)!important;transform-origin:top center;animation:lgPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lgPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -659,7 +668,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .goWrap>canvas.goBg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .goWrap .go.big{width:100%;margin:0!important;background:rgba(185,213,255,.3)!important;--glass-tint:#b9d5ff;color:var(--k-ink)!important;min-height:64px;font-weight:700!important;font-size:18px!important;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 2px #fff}
 .goWrap .go.big>*{position:relative;z-index:1}
-.goWrap .go.big span{color:#3a3a40!important}
+.goWrap .go.big span{color:#3a4254!important}
 .goWrap .go.big svg{color:var(--k-ink)}
 
 .fmts button[aria-checked=true] b,.pats button[aria-pressed=true] span{color:inherit!important}
@@ -1081,7 +1090,7 @@ function drawTile(T,b,o={}){
 
 
 const CHOSEN=[101, 1, 2, 4, 8, 9, 10, 11, 15, 16, 18, 19, 20, 22, 23, 24, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 41, 42, 43, 47, 49, 51, 52, 53, 54, 55, 63, 67, 73, 76, 78, 80, 81, 83, 84, 88, 89, 90, 95, 96, 99];
-const S={text:'TYPE BPM',bpm:120,pat:1,amp:100,speed:1,meter:4,pop:true,font:'Dela Gothic One',click:false,weight:400,ls:0,ampV:3,colMode:'preset',pal:'カラフル',mono:'#ffffff',cols:['#ff2d6f','#ffd60a','#4dd2ff','#7dff6a']};
+const S={text:'TYPE BPM',bpm:120,pat:101,amp:100,speed:1,meter:4,pop:true,font:'Dela Gothic One',click:false,weight:400,ls:0,ampV:3,colMode:'preset',pal:'カラフル',mono:'#ffffff',cols:['#ff2d6f','#ffd60a','#4dd2ff','#7dff6a']};
 try{Object.assign(S,JSON.parse(localStorage.getItem('hanemoji')||'{}'))}catch(e){}if(S.text==='ぴょんぴょんBEAT!')S.text='TYPE BPM';
 if(!CHOSEN.includes(+S.pat))S.pat=CHOSEN[0];S.pat=+S.pat;if(![0.5,1,2].includes(+S.speed))S.speed=1;
 try{const o=JSON.parse(localStorage.getItem('hanemoji')||'{}');if(o.amp!=null&&o.ampV!==3)S.amp=o.ampV===2?(+o.amp)*10:Math.round((+o.amp)/60*100)}catch(e){}S.ampV=3;S.amp=Math.max(0,Math.min(200,Math.round(+S.amp)));
@@ -1544,7 +1553,7 @@ const s3=sec('st3',2,'フォントと色を選ぶ','書体・太さ・文字の�
 const s4=sec('st4',4,'テンポ（BPM）を決める','文字を動かすテンポを設定します。お手持ちの音楽ファイルからテンポを判定することもできます。');
 s4.appendChild(document.querySelector('.transport'));
 {const sp=document.createElement('div');sp.className='spd';sp.innerHTML='<h3>動きの速さ</h3><p class="hint">BPMはそのままで、動きだけを倍速・ゆっくりにします。</p>';sp.appendChild(SPD);s4.appendChild(sp);SPL.remove()}
-const kh=document.createElement('p');kh.className='hint';kh.innerHTML='<kbd>Enter</kbd> キーを押すと、その瞬間を拍の頭にそろえます。';s4.appendChild(kh);
+
 {const lf=document.querySelector('.left');lf.style.display='none';document.body.appendChild(lf)}document.querySelector('aside.side').remove();
 m.appendChild(L);m.appendChild(RC);m.className='studio2';
 // audio box always open
@@ -2874,6 +2883,22 @@ if(go){const w=document.createElement('div');w.className='goWrap';go.parentNode.
  LiquidGlass.layer(go,{material:'clear',tint:.18});
  {const sum=document.querySelector('.lcol .sum'),home=w.previousElementSibling;const place=()=>{if(!sum)return;if(innerWidth>=1001){if(sum.nextElementSibling!==w)sum.after(w)}else if(home&&home.nextElementSibling!==w)home.after(w)};place();addEventListener('resize',place)}}
 document.querySelectorAll('#xGo').forEach(b=>{b.innerHTML='<span class="xGoL">'+b.textContent+'</span>';LiquidGlass.layer(b,{material:'tinted'})});
+{// 配色を自動で作る: open the panel next to its button, below if it fits, else above; never outside the visible area
+ const pop=document.getElementById('fxColPop'),btn=document.getElementById('fxPreBtn');
+ if(pop&&btn){const scP=e=>{for(let n=e.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+1)return n}return null};
+  const place=()=>{if(pop.hidden)return;const host=pop.offsetParent;if(!host)return;
+   pop.style.maxHeight='';pop.style.overflowY='';pop.style.bottom='auto';
+   const sc=scP(pop),vr=sc?sc.getBoundingClientRect():{top:0,bottom:innerHeight};let top=Math.max(vr.top,0)+8,bot=Math.min(vr.bottom,innerHeight)-8;
+   // things pinned to the screen (the phone layout keeps the preview and export bar stuck) also hide the panel
+   for(const el of document.querySelectorAll('body *')){if(el.contains(pop)||pop.contains(el))continue;const ps=getComputedStyle(el).position;if(ps!=='sticky'&&ps!=='fixed')continue;const r=el.getBoundingClientRect();if(!r.width||!r.height||r.bottom<=0||r.top>=innerHeight||r.width<innerWidth*.5&&innerWidth>600)continue;if(r.top<=innerHeight*.25&&r.bottom<innerHeight*.6)top=Math.max(top,r.bottom+8);else if(r.bottom>=innerHeight*.75&&r.top>innerHeight*.4)bot=Math.min(bot,r.top-8)}
+   const hr=host.getBoundingClientRect(),br=btn.getBoundingClientRect(),h=pop.scrollHeight,gap=6;
+   const below=bot-(br.bottom+gap),above=(br.top-gap)-top;let y;
+   if(h<=below)y=br.bottom+gap;else if(h<=above)y=br.top-gap-h;
+   else if(Math.max(below,above)>=160){const dn=below>=above,m=dn?below:above;pop.style.maxHeight=m+'px';pop.style.overflowY='auto';y=dn?br.bottom+gap:top}
+   else if(h>bot-top){pop.style.maxHeight=(bot-top)+'px';pop.style.overflowY='auto';y=top}else y=Math.min(Math.max(br.bottom+gap,top),bot-h)
+   pop.style.top=(y-hr.top)+'px'};
+  new MutationObserver(()=>requestAnimationFrame(place)).observe(pop,{attributes:true,attributeFilter:['hidden']});
+  addEventListener('resize',place);document.addEventListener('scroll',place,true)}}
 {// the export dialog opens/closes over the clear-glass export button: re-take its backdrop picture once the dim is gone (a stale picture left it grey)
  const dlg=document.getElementById('xDlg');if(dlg){const kick=()=>[30,180,450,900].forEach(t=>setTimeout(()=>dispatchEvent(new Event('resize')),t));new MutationObserver(kick).observe(dlg,{attributes:true,attributeFilter:['hidden','class','style']})}}
 {// export progress: the run button fills with light like liquid rising in the glass
