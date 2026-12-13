@@ -1,8 +1,8 @@
 /* TYPE BPM（oltostudio.jp/typebpm/）のアクセス解析（Google アナリティクス 4）
  * ・Sound Visualizer のデモと同じ GA4 のIDを使う（index.html の data-ga）。アーティファクト版には入れない
  * ・人数・滞在時間は GA4 が自動で数える。ここでは操作を tb_ で始まる名前で記録する
- * ・入力した文字そのもの、読み込んだフォントや音声のファイル名・中身は送らない
- *   （文字は「何文字か」「どの種類の文字か」だけ）
+ * ・書き出したときに入力していた文字も送る（DK決定 2026-12-14、最大100文字。入力欄の下と説明ページに明記）
+ * ・読み込んだフォントや音声のファイル名・中身は送らない
  * ・説明ページ：https://oltostudio.jp/privacy/ */
 (function () {
 	var me = document.currentScript, id = me && me.dataset.ga;
@@ -19,7 +19,7 @@
 
 	var $ = function (i) { return document.getElementById(i); };
 	function st() { try { return JSON.parse(localStorage.getItem('hanemoji') || '{}'); } catch (e) { return {}; } }
-	function kinds(t) { // 文字の種類だけ（中身は送らない）
+	function kinds(t) { // 文字の種類（集計しやすいように）
 		var k = [];
 		if (/[぀-ゟ]/.test(t)) k.push('hira');
 		if (/[゠-ヿ]/.test(t)) k.push('kata');
@@ -43,6 +43,7 @@
 			meter: S.meter || '',
 			speed: S.speed || '',
 			amp: S.amp, ls: S.ls,
+			text: Array.from(t).slice(0, 100).join(''),
 			text_len: Array.from(t).length,
 			text_kind: kinds(t),
 			res: sel($('xRes')), fps: sel($('xFps')), beats: sel($('xBeats')),
@@ -92,6 +93,17 @@
 		a.textContent = 'アクセス解析について';
 		a.style.cssText = 'margin-left:12px;color:inherit;text-decoration:underline;';
 		f.appendChild(a);
+		// 入力欄の下に、書き出し時の文字を記録することを書く
+		var tx = $('txt');
+		if (tx && !$('gaTxtNote')) {
+			var n = document.createElement('p');
+			n.id = 'gaTxtNote';
+			n.textContent = '書き出したときの文字は、サービス改善のため記録します。個人情報は入力しないでください。';
+			n.style.cssText = 'margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--k-mute,#6a7183);';
+			var host = tx.closest('.lgInput') || tx;
+			var row = host.parentElement && host.parentElement.closest('.row,.fxRow,section,div') || host.parentElement;
+			(row || host).insertAdjacentElement('afterend', n);
+		}
 	}
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', note);
 	else note();
