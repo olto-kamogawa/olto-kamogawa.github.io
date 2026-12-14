@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBSや動画に「動く文字」を入れる方法（透過WebM・GIF・連番PNG）｜TYPE BPM</title>
+<meta name="description" content="配信画面の「まもなく配信開始」「離席中」などを動く文字にしたい人へ。GIFより透過WebMがきれいな理由と、OBSのメディアソースに入れる手順、動画編集ソフトで使うときの注意をまとめました。素材は無料ツールTYPE BPMでブラウザだけで作れます。">
+<link rel="canonical" href="https://oltostudio.jp/typebpm/guide/">
+<meta name="theme-color" content="#fbfbfc">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TYPE BPM">
+<meta property="og:title" content="OBSや動画に「動く文字」を入れる方法（透過WebM・GIF・連番PNG）">
+<meta property="og:description" content="GIFより透過WebMがきれいな理由と、OBSに入れる手順。素材は無料ツールTYPE BPMで作れます。">
+<meta property="og:url" content="https://oltostudio.jp/typebpm/guide/">
+<meta property="og:image" content="https://oltostudio.jp/typebpm/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"OBSに動く文字（透過WebM）を入れる方法","inLanguage":"ja","tool":{"@type":"HowToTool","name":"TYPE BPM","url":"https://oltostudio.jp/typebpm/"},
+"step":[{"@type":"HowToStep","name":"TYPE BPMで文字を作る","text":"文字を入れ、フォントと色、動きを選び、テンポを合わせて「動画（透過WebM）」で書き出す。","url":"https://oltostudio.jp/typebpm/guide/#make"},
+{"@type":"HowToStep","name":"OBSにメディアソースを追加する","text":"ソースの「＋」から「メディアソース」を追加し、書き出したWebMファイルを選ぶ。","url":"https://oltostudio.jp/typebpm/guide/#obs"},
+{"@type":"HowToStep","name":"繰り返し再生にする","text":"「繰り返し」にチェックを入れ、画面上で位置と大きさを合わせる。","url":"https://oltostudio.jp/typebpm/guide/#obs"}]}
+</script>
+<style>
+:root{--ink:#262d3b;--mute:#6a7183;--line:#e4e6ec;--bg:#fbfbfc;--card:#fff;--blue:#4b6fb8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;letter-spacing:.02em}
+a{color:var(--blue)}
+header{max-width:760px;margin:0 auto;padding:28px 20px 0}
+.logo{font:400 22px/1 Michroma,sans-serif;letter-spacing:.04em;text-decoration:none;background:linear-gradient(90deg,#4b6fb8,#16181d);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:760px;margin:0 auto;padding:8px 20px 40px}
+h1{font-size:clamp(24px,4.6vw,32px);line-height:1.5;margin:28px 0 12px;letter-spacing:.03em}
+.lead{color:var(--mute);margin:0 0 28px}
+h2{font-size:21px;line-height:1.5;margin:44px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 6px}
+p,li{margin:0 0 12px}
+ol,ul{padding-left:1.4em}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:18px 0}
+.box p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px;margin:12px 0 8px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f4f7;font-weight:600}
+tr:last-child td{border-bottom:0}
+.note{font-size:14px;color:var(--mute)}
+.cta{display:inline-block;margin:8px 0 4px;padding:14px 26px;border-radius:999px;background:#262d3b;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.06em}
+.cta:hover{background:#3a4357}
+kbd{font:inherit;background:#f3f4f7;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+footer{max-width:760px;margin:0 auto;padding:16px 20px 32px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+footer p{margin:0}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><a class="logo" href="../?utm_source=guide">TYPE BPM</a></header>
+<main>
+<h1>OBSや動画に「動く文字」を入れる方法</h1>
+<p class="lead">「まもなく配信開始」「離席中」「LIVE」のような文字を、配信画面や動画の上で動かしたい人向けのまとめです。After Effectsのような専門ソフトがなくても作れます。</p>
+
+<div class="box">
+<p><strong>結論：</strong>配信や動画に重ねるなら、GIFよりも<strong>背景が透明な動画（透過WebM）</strong>がきれいです。OBSなら「メディアソース」に入れて「繰り返し」にするだけで使えます。</p>
+</div>
+
+<h2 id="why">GIFより透過WebMがいい理由</h2>
+<p>「動く文字」を探すと、まずGIFが思い浮かぶかもしれません。でも配信画面に重ねると、GIFには弱点があります。</p>
+<table>
+<thead><tr><th></th><th>GIF</th><th>透過WebM（動画）</th></tr></thead>
+<tbody>
+<tr><td>色の数</td><td>最大256色。グラデーションが荒れやすい</td><td>フルカラー</td></tr>
+<tr><td>透明の縁</td><td>透明か不透明かの2段階しかなく、文字のふちがギザギザになりやすい</td><td>半透明まで表現できるので、ふちがなめらか</td></tr>
+<tr><td>ファイルの大きさ</td><td>大きくなりがち</td><td>小さく収まりやすい</td></tr>
+<tr><td>OBS</td><td>使える</td><td>使える（メディアソース）</td></tr>
+<tr><td>動画編集ソフト</td><td>多くが対応</td><td>ソフトによっては透明部分が読めない（下で説明）</td></tr>
+</tbody>
+</table>
+<p class="note">GIFが向いているのは、SNSやチャットにそのまま貼りたいときです。</p>
+
+<h2 id="make">動く文字の作り方（TYPE BPM）</h2>
+<p><a href="../?utm_source=guide">TYPE BPM</a>は、配信や動画に重ねられる動く文字を、ブラウザだけで作れる無料ツールです。登録やインストールはいりません。</p>
+<ol>
+<li><strong>文字を入れる</strong>　例：まもなく配信開始、離席中、LIVE</li>
+<li><strong>フォントと色を選ぶ</strong>　日本語フォントのほか、Googleフォントや手持ちのフォントファイルも使えます</li>
+<li><strong>動きを選ぶ</strong>　52種類から選べます。大きさで動きの強さも変えられます</li>
+<li><strong>テンポを合わせて書き出す</strong>　BPMを入れるか、曲のファイルを入れると自動で判定します。形式は「動画（透過WebM）」を選びます</li>
+</ol>
+<p><a class="cta" href="../?utm_source=guide">TYPE BPM を開く</a></p>
+
+<h2 id="obs">OBSに入れる方法</h2>
+<ol>
+<li>入れたいシーンを選び、「ソース」の <kbd>＋</kbd> から <strong>「メディアソース」</strong> を追加します。</li>
+<li>「ローカルファイル」で、書き出したWebMファイルを選びます。</li>
+<li><strong>「繰り返し」</strong>にチェックを入れます。これでずっと動き続けます。</li>
+<li>プレビュー画面で、位置と大きさを合わせます。</li>
+</ol>
+<p>シーンを切り替えるたびに頭から動かしたいときは、「ソースがアクティブになったときに再生を再開する」にもチェックを入れます。</p>
+<p class="note">OBSのバージョンによって、項目名が少し違うことがあります。</p>
+
+<h3>こんな場面で使えます</h3>
+<ul>
+<li>配信前の待機画面（まもなく配信開始、START 21:00 など）</li>
+<li>離席中・休憩中の画面</li>
+<li>配信中の「LIVE」「NOW PLAYING」などの表示</li>
+<li>エンディング（THANK YOU、おつかれさまでした など）</li>
+</ul>
+<p>音に合わせて動くオーディオビジュアライザーと組み合わせるなら、<a href="../../demo-sound-visualizer/?utm_source=typebpm_guide">Sound Visualizer</a>もあります。</p>
+
+<h2 id="edit">動画編集ソフトで使うとき</h2>
+<p>透過WebMは、編集ソフトやそのバージョンによっては、透明な部分が黒く表示されたり、読み込めなかったりします。うまくいかないときは、TYPE BPMで<strong>「連番PNG」</strong>を選んで書き出してください。1コマずつの透明なPNG画像がZIPにまとまっていて、ほとんどの編集ソフトで「画像シーケンス」として読み込めます。</p>
+
+<h2 id="faq">よくある質問</h2>
+<h3>無料ですか？</h3>
+<p>無料です。会員登録もなく、広告もありません。</p>
+<h3>手持ちのフォントは使えますか？</h3>
+<p>使えます。.ttf / .otf / .woff / .woff2 のファイルを読み込めます。アップロードしたフォントはブラウザの中だけで使い、サーバーには送られません。</p>
+<h3>曲に合わせたいときは？</h3>
+<p>使う曲のBPMを入れるか、曲のファイルを入れると自動でBPMを判定します。書き出した文字は一定のテンポで動くので、編集ソフトで曲の頭と合わせて使ってください。</p>
+</main>
+<footer><p>created by OLTO KAMOGAWA</p></footer>
+<script src="../analytics.js" data-ga="G-9BHD72N64T"></script>
+</body>
+</html>
