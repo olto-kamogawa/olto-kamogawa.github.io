@@ -18,49 +18,56 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Figtree:wght@600;700&family=Michroma&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#262d3b;--mute:#6a7183;--line:#e4e6ec;--bg:#fbfbfc;--card:#fff;--blue:#4b6fb8}
+:root{--bg:#fbfbfc;--stage:#ececee;--ink:#262d3b;--mute:#6a7183;--line:rgba(0,0,0,.08);--r:16px;--blue:#4b6fb8}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;letter-spacing:.02em}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);font:500 15px/1.7 Geist,"Noto Sans JP","Hiragino Sans","Zen Kaku Gothic New",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px) 0 0/32px 32px,var(--bg);background-attachment:fixed}
 a{color:var(--blue)}
-header,main,footer{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
-header{padding-top:28px}
-.logo{font:400 22px/1 Michroma,sans-serif;letter-spacing:.04em;text-decoration:none;background:linear-gradient(90deg,#4b6fb8,#16181d);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1{font-size:clamp(24px,4.4vw,34px);line-height:1.45;margin:26px 0 10px;letter-spacing:.03em}
-.lead{color:var(--mute);margin:0 0 20px;max-width:760px}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 28px}
-.btn{display:inline-flex;text-align:center;justify-content:center;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#262d3b;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.04em}
-.btn:hover{background:#3a4357}
-.btn.sub{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-video{display:block;width:100%;aspect-ratio:16/9;background:#1f2433}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.ttl{margin:0;font-weight:700;font-size:16px}
-.no{font:400 12px/1 Michroma,sans-serif;color:var(--mute);margin-right:8px}
+header,main,footer{max-width:1240px;margin:0 auto;padding-left:max(1.2vw,16px);padding-right:max(1.2vw,16px)}
+header{padding-top:26px;padding-bottom:8px}
+.logo{display:inline-block;font:400 30px/1.15 Michroma,Geist,sans-serif;text-decoration:none;background-image:linear-gradient(90deg,#4b6fb8 0%,#16181d 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero{background:var(--stage);border-radius:var(--r);padding:20px 22px;margin:14px 0 12px}
+h1{font-size:clamp(22px,3.4vw,28px);line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 16px;max-width:780px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn,.ed{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;font:700 15px/1.3 Figtree,Geist,"Noto Sans JP",sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,rgba(214,229,255,.75),rgba(185,213,255,.45));border:1px solid rgba(255,255,255,.9);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(255,255,255,.55),0 1px 2px rgba(38,45,59,.08),0 8px 22px rgba(75,111,184,.16);transition:transform .15s,box-shadow .15s}
+.btn:hover,.ed:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(255,255,255,.55),0 2px 4px rgba(38,45,59,.1),0 12px 26px rgba(75,111,184,.22)}
+.btn.sub,.dl{background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:inset 0 1px 1px #fff,0 1px 2px rgba(38,45,59,.06),0 6px 16px rgba(38,45,59,.08)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--stage);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0b0b0c;border-radius:12px}
+.info{display:flex;flex-direction:column;gap:8px;flex:1;padding:0 2px}
+.ttl{margin:0;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.no{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px/1 Geist,sans-serif}
 .set{margin:0;font-size:13px;color:var(--mute);line-height:1.6;flex:1}
-.sw i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-1px;border:1px solid #0002}
-.dl{display:flex;text-align:center;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#f3f4f7;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
-.acts{display:grid;grid-template-columns:1fr;gap:8px}.ed{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#262d3b;color:#fff;text-decoration:none;font-weight:600;font-size:14px;text-align:center}.ed:hover{background:#3a4357}.ed:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.dl:hover{background:#e8eaf0}
-h2{font-size:21px;line-height:1.5;margin:48px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 36px;max-width:1000px}
-ul{padding-left:1.3em;margin:0 0 12px} li{margin:0 0 6px}
-.note{font-size:14px;color:var(--mute)}
-a:focus-visible,.dl:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-footer{padding-top:16px;padding-bottom:32px;margin-top:40px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+.sw i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.acts{display:grid;grid-template-columns:1fr;gap:8px}
+.ed,.dl{width:100%;min-height:46px;padding:0 16px}
+.dl{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;color:var(--ink);font:700 14px/1.3 Figtree,Geist,"Noto Sans JP",sans-serif}
+.dl small{font:500 12px Geist,sans-serif;color:var(--mute);margin-left:4px}
+.dl:hover{background:#f6f7fa}
+.panel{background:var(--stage);border-radius:var(--r);padding:18px 22px;margin-top:12px}
+h2{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 36px}
+ul{padding-left:1.3em;margin:0 0 8px} li{margin:0 0 6px}
+.note{font-size:13px;color:var(--mute);margin:10px 2px 0}
+a:focus-visible,.dl:focus-visible,.ed:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+footer{padding-top:18px;padding-bottom:32px;font:600 12px/1.4 Geist,sans-serif;letter-spacing:.08em;color:var(--mute)}
 footer p{margin:0} footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){video{display:none}.info{border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){video{display:none}.btn,.ed{transition:none}}
 </style>
 </head>
 <body>
 <header><a class="logo" href="../?utm_source=xmas">TYPE BPM</a></header>
 <main>
-<h1>クリスマスの動く文字 20種</h1>
+<section class="hero"><h1>クリスマスの動く文字 20種</h1>
 <p class="lead">配信画面や動画にそのまま重ねられる、背景が透明な動画（WebM）です。登録なし・無料で使えます。どれも無料ツール「TYPE BPM」で作っていて、「TYPE BPMで編集」から同じ設定のまま文字を変えて、自分用に作り直せます。</p>
-<div class="top"><a class="btn" href="TYPE_BPM_christmas20.zip" download data-item="all">20種まとめてダウンロード（29MB）</a><a class="btn sub" href="../?utm_source=xmas">TYPE BPMで自分の文字を作る</a></div>
+<div class="top"><a class="btn" href="TYPE_BPM_christmas20.zip" download data-item="all">20種まとめてダウンロード（29MB）</a><a class="btn sub" href="../?utm_source=xmas">TYPE BPMで自分の文字を作る</a></div></section>
 <ul class="grid">
 <li class="card">
 <video src="prev/01.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
@@ -165,7 +172,7 @@ footer p{margin:0} footer a{color:inherit}
 </ul>
 <p class="note">見本は暗い背景の上で再生しています。ダウンロードしたファイルは背景が透明です。1920×1080・30fps・ループ再生用。</p>
 
-<h2 id="use">使い方と利用条件</h2>
+<section class="panel"><h2 id="use"><span class="no">?</span>使い方と利用条件</h2>
 <div class="cols">
 <div>
 <ul>
@@ -183,9 +190,9 @@ footer p{margin:0} footer a{color:inherit}
 </ul>
 <p class="note">新しい素材や動きの追加は <a href="https://x.com/OLTOgames">X（@OLTOgames）</a> で先にお知らせしています。</p>
 </div>
-</div>
+</div></section>
 </main>
-<footer><p>created by OLTO KAMOGAWA ・ <a href="../?utm_source=xmas">TYPE BPM</a> ・ <a href="../../privacy/">プライバシー</a></p></footer>
+<footer><p>created by OLTO KAMOGAWA ・ <a href="../?utm_source=xmas">TYPE BPM</a></p></footer>
 <script src="../analytics.js" data-ga="G-9BHD72N64T"></script>
 <script>
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-item],a[data-edit]');if(a&&window.gtag)gtag('event',a.dataset.edit?'tb_xmas_edit':'tb_xmas_dl',{item:a.dataset.edit||a.dataset.item})});
