@@ -647,6 +647,24 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 .fxRow:has([aria-label="色の種類"]) .lgTabs button{min-width:104px!important}
 #fxColPop .fxPal{max-height:none!important;overflow:visible!important}
 .fxUpNote{margin:6px 8px 4px;font-size:12px;line-height:1.6;color:var(--k-mute)}
+.drop.has{border-style:solid!important;border-color:#4b6fb8!important;background:#4b6fb810!important}
+.drop.has .ico.big,.drop.has svg{color:#4b6fb8!important}
+.drop.has b{color:var(--k-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop.pop{animation:dropPop .6s ease-out}
+@keyframes dropPop{0%{transform:scale(.97);box-shadow:0 0 0 0 #4b6fb866}60%{transform:scale(1.01);box-shadow:0 0 0 10px #4b6fb800}100%{transform:scale(1)}}
+#audGuide{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 8px;padding:12px 14px;border-radius:14px;background:#4b6fb8;color:#fff}
+#audGuide[hidden]{display:none}
+@media(max-width:600px){.stage{z-index:9!important}} /* the fixed preview stays above the music box (z8) on phones */
+#audGuide p{flex:1 1 220px;margin:0;font-size:14px;font-weight:700;line-height:1.5;color:#fff!important}
+#audGuide button{flex:none;border:0;border-radius:999px;padding:9px 18px;background:#fff;color:#2f4f8f!important;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 2px 8px #0002}
+#audGuide button:hover{background:#eef2fb}
+#audGuide .agX{display:flex;gap:6px}#audGuide .agX[hidden]{display:none}
+#audGuide .agX button{padding:9px 12px;min-width:44px;background:#ffffff33;color:#fff!important;box-shadow:none}
+#audGuide .agX button:hover{background:#ffffff55}
+#audGuide.on .agX button{background:#4b6fb822;color:#2f4f8f!important}
+#audGuide.on{background:#eef2fb;color:var(--k-ink)}
+#audGuide.on p{color:#2f4f8f!important}
+#audGuide.on button{background:#4b6fb8;color:#fff!important}
 /* popovers & modal: plain white surfaces */
 .fxPop,.mbox{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 12px 40px -8px rgba(0,0,0,.25)!important;transform-origin:top center;animation:lgPop .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lgPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
@@ -1379,7 +1397,7 @@ $('srcMic').addEventListener('click',()=>btUseStream(()=>navigator.mediaDevices.
 $('bHalf').addEventListener('click',()=>{BT.mult=BT.mult>1?1:.5;if(BT.bpm)setBpm(BT.bpm*BT.mult,true)});
 $('bDbl').addEventListener('click',()=>{BT.mult=BT.mult<1?1:2;if(BT.bpm)setBpm(BT.bpm*BT.mult,true)});
 $('srcStop').addEventListener('click',()=>{btStopStream();$('beatMsg').textContent='停止しました。'});
-window.__bt=()=>({bpm:S.bpm,t0,msg:$('beatMsg').textContent});
+window.__bt=()=>({bpm:S.bpm,t0,msg:$('beatMsg').textContent});window.__TB={BT,S,setBpm,get t0(){return t0},set t0(v){t0=v},get ac(){return ac},get be(){return btEstimate},set be(f){btEstimate=f}};
 $('aud').addEventListener('play',async()=>{
   try{const node=await btNode();if(!BT.elSrc){BT.elSrc=ac.createMediaElementSource($('aud'));BT.elSrc.connect(ac.destination);BT.elSrc.connect(node)}btReset();if($('autoBeat').checked)$('beatMsg').textContent='曲を聞いています…（数秒で合います）'}catch(e){console.warn('beat',e);$('beatMsg').textContent='自動の拍合わせを開始できませんでした: '+(e&&e.message||e)}
 });
@@ -2900,6 +2918,106 @@ document.querySelectorAll('#xGo').forEach(b=>{b.innerHTML='<span class="xGoL">'+
    pop.style.top=(y-hr.top)+'px'};
   new MutationObserver(()=>requestAnimationFrame(place)).observe(pop,{attributes:true,attributeFilter:['hidden']});
   addEventListener('resize',place);document.addEventListener('scroll',place,true)}}
+{// DK 12/14: a music file is analysed as a whole (steady tempo + downbeat), then playback is locked to it
+const f=$$('file'),au=$$('aud'),bm=$$('beatMsg');
+const TB=window.__TB;if(f&&au&&TB){const BT=TB.BT,S=TB.S,setBpm=TB.setBpm;
+ BT.file=null;BT.fileState='';
+ function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<len/2;j++){const k=i+j,l=k+len/2,tr=re[l]*cr-im[l]*ci,ti=re[l]*ci+im[l]*cr;re[l]=re[k]-tr;im[l]=im[k]-ti;re[k]+=tr;im[k]+=ti;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}}
+ function analyse(buf){
+  const sr0=buf.sampleRate,C=buf.numberOfChannels,ch=[];for(let k=0;k<C;k++)ch.push(buf.getChannelData(k));
+  const dsf=Math.max(1,Math.round(sr0/11025)),sr=sr0/dsf,M=Math.floor(buf.length/dsf),x=new Float32Array(M);
+  for(let i=0;i<M;i++){let s=0;for(let k=0;k<C;k++){const d=ch[k];for(let j=0;j<dsf;j++)s+=d[i*dsf+j]}x[i]=s/(C*dsf)}
+  const W=512,H=128,nb=W/2,N=Math.floor((M-W)/H);if(N<200)return null;
+  const hs=H/sr,win=new Float32Array(W);for(let i=0;i<W;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/W);
+  const lowB=Math.max(2,Math.round(160/(sr/W)));
+  const env=new Float32Array(N),low=new Float32Array(N);let prev=new Float32Array(nb);const re=new Float32Array(W),im=new Float32Array(W);
+  for(let t=0;t<N;t++){const o=t*H;for(let i=0;i<W;i++){re[i]=x[o+i]*win[i];im[i]=0}fft(re,im);
+   let fl=0,lf=0;for(let b=1;b<nb;b++){const m=Math.log(1+100*Math.hypot(re[b],im[b])),d=m-prev[b];prev[b]=m;if(d>0){fl+=d;if(b<=lowB)lf+=d}}env[t]=fl;low[t]=lf}
+  // remove the slow level change, keep the peaks
+  const hw=Math.round(.25/hs),e=new Float32Array(N);let acc=0;const cs=new Float64Array(N+1);for(let i=0;i<N;i++)cs[i+1]=cs[i]+env[i];
+  for(let i=0;i<N;i++){const a=Math.max(0,i-hw),b=Math.min(N,i+hw+1);e[i]=Math.max(0,env[i]-(cs[b]-cs[a])/(b-a))}
+  let mean=0;for(let i=0;i<N;i++)mean+=e[i];mean/=N;const z=new Float32Array(N);for(let i=0;i<N;i++)z[i]=e[i]-mean;
+  // 1) rough tempo: autocorrelation over the whole song, with a soft preference around 120
+  const Lmin=Math.floor(60/200/hs),Lmax=Math.ceil(60/60/hs),ac=new Float64Array(4*Lmax+2);
+  for(let L=Lmin;L<=Math.min(4*Lmax+1,N-1);L++){let s=0;for(let i=L;i<N;i++)s+=z[i]*z[i-L];ac[L]=s/(N-L)}
+  let best=-1e18,bl=0;for(let L=Lmin;L<=Lmax;L++){const bpm=60/(L*hs),w=Math.exp(-.5*(Math.log2(bpm/120)/.9)**2);
+   const sc=(ac[L]+.5*ac[2*L]+.33*(ac[3*L]||0)+.25*(ac[4*L]||0))*w;if(sc>best){best=sc;bl=L}}
+  if(!(best>0))return null;
+  // 2) exact tempo + phase: comb over every beat of the song
+  const comb=(bpm)=>{const p=60/bpm/hs,K=Math.floor((N-1)/p);let bs=-1,bp=0;const steps=48;
+   for(let s=0;s<steps;s++){const ph=s*p/steps;let v=0;for(let k=0;k<K;k++){const i=Math.round(ph+k*p);if(i>=N)break;v+=Math.max(e[i],i>0?e[i-1]:0,i+1<N?e[i+1]:0)}if(v>bs){bs=v;bp=ph}}return[bs/Math.max(1,K),bp]};
+  const b0=60/(bl*hs);let bb=b0,bsc=-1,bph=0;
+  for(let b=b0*.97;b<=b0*1.03;b+=.05){const[s,ph]=comb(b);if(s>bsc){bsc=s;bb=b;bph=ph}}
+  for(let b=bb-.06;b<=bb+.06;b+=.005){const[s,ph]=comb(b);if(s>bsc){bsc=s;bb=b;bph=ph}}
+  // fine phase (sub-frame) around the best
+  const p=60/bb/hs;let fph=bph,fs=-1;for(let d=-3;d<=3;d+=.25){const ph=bph+d;let v=0;for(let k=0;;k++){const q=ph+k*p,i=Math.floor(q);if(i<0)continue;if(i+1>=N)break;const fr=q-i;v+=e[i]*(1-fr)+e[i+1]*fr}if(v>fs){fs=v;fph=ph}}
+  // 3) downbeat: the beat (of 4) with the most low-end hits
+  const mtr=4,bar=new Float64Array(mtr);for(let k=0;;k++){const i=Math.round(fph+k*p);if(i>=N)break;if(i<0)continue;let v=0;for(let j=-1;j<=2;j++)v+=low[Math.min(N-1,Math.max(0,i+j))];bar[k%mtr]+=v}
+  let db=0;for(let r=1;r<mtr;r++)if(bar[r]>bar[db])db=r;
+  // frame t covers samples t*H .. t*H+W: the onset sits near the frame centre
+  const tb=(fph+db*p)*hs+W/2/sr;
+  return{bpm:bb,period:60/bb,tb:((tb%(4*60/bb))+4*60/bb)%(4*60/bb)};
+ }
+ const say=t=>{if(bm){bm.classList.add('ok');bm.textContent=t}};
+ const fx=v=>(Math.round(v*10)/10).toFixed(1);
+ f.addEventListener('change',async()=>{const x=f.files&&f.files[0];if(!x)return;BT.file=null;BT.fileState='busy';window.dispatchEvent(new Event('tb-filebeat'));
+  try{const ab=await x.arrayBuffer();const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new C(1,1,44100);
+   const buf=await new Promise((ok,ng)=>{const r=oc.decodeAudioData(ab,ok,ng);if(r&&r.then)r.then(ok,ng)});
+   await new Promise(r=>setTimeout(r,30));
+   const t=performance.now(),res=analyse(buf);console.log('[filebeat]',res,Math.round(performance.now()-t)+'ms');
+   if(!res){BT.fileState='fail';say('この曲からは拍をうまく判定できませんでした。BPMを手で合わせてください。')}
+   else{BT.file=res;BT.fileState='ok';BT.mult=1;if($$('autoBeat').checked)setBpm(res.bpm,true);say('曲全体から判定：'+fx(res.bpm)+' BPM')}
+  }catch(err){console.warn(err);BT.fileState='fail';say('この形式のファイルは読み込めませんでした。')}
+  window.dispatchEvent(new Event('tb-filebeat'))});
+ // live detection stays for desktop audio; while the analysed file plays it is not used
+ const _be=TB.be;TB.be=function(){if(BT.file&&!au.paused&&!BT.stream)return;return _be.apply(this,arguments)};
+ const _h=$$('bHalf'),_d=$$('bDbl');[_h,_d].forEach(b=>b&&b.addEventListener('click',()=>{if(BT.file&&!BT.stream){setBpm(BT.file.bpm*BT.mult,true);say('曲全体から判定：'+fx(BT.file.bpm*BT.mult)+' BPM'+(BT.mult!==1?(BT.mult>1?'（×2）':'（÷2）'):''));lock(true)}}));
+ // keep the beat grid on the song while it plays
+ function lock(force){const F=BT.file;if(!F||au.paused||!$$('autoBeat').checked||BT.stream)return;
+  const P=F.period/BT.mult,ac=TB.ac,lat=ac?((ac.outputLatency||0)+(ac.baseLatency||0)):0,s=au.currentTime-lat;
+  const n=(s-F.tb)/P,n0=Math.floor(n),now=performance.now(),pb=now-(n-n0)*P*1000;
+  const want=Math.round(F.bpm*BT.mult);if(Math.abs(want-S.bpm)>=1)setBpm(want,true);
+  const per=60000/S.bpm,mt=S.meter||4,idx=((n0%mt)+mt)%mt,t1=pb-idx*per;
+  // pick the t0 nearest to the current one that puts beat idx of this bar at pb
+  const t0=TB.t0,kk=Math.round((t0-t1)/(mt*per)),tn=t1+kk*mt*per;
+  if(force||Math.abs(tn-t0)>4){TB.t0=tn}}
+ ['play','seeked','playing'].forEach(ev=>au.addEventListener(ev,()=>setTimeout(()=>lock(true),0)));
+ setInterval(()=>lock(false),120);
+ au.addEventListener('play',()=>{if(BT.file&&$$('autoBeat').checked&&!BT.stream)setTimeout(()=>say('曲に合わせています：'+fx(BT.file.bpm*BT.mult)+' BPM'),20)});
+ window.__fb=()=>({file:BT.file,state:BT.fileState,bpm:S.bpm,t0:TB.t0,ct:au.currentTime});
+}
+}
+{// DK 12/14: make it obvious that a music file was loaded
+const f=$$('file'),dl=document.querySelector('label.drop[for="file"]'),au=$$('aud'),bm=$$('beatMsg');
+if(f&&dl&&au){
+ const okIco='<path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/>';
+ const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'';
+ let name='';
+ const paint=()=>{const b=dl.querySelector('b'),sp=dl.querySelector('span'),d=fmt(au.duration);b.textContent='✓ '+name+(d?'（'+d+'）':'');b.title=name;sp.textContent='読み込みました ・ クリックかドロップで別のファイルに変更'};
+ f.addEventListener('change',()=>{const x=f.files&&f.files[0];if(!x)return;name=x.name;dl.classList.add('has');const sv=dl.querySelector('svg');if(sv)sv.innerHTML=okIco;paint();dl.classList.remove('pop');void dl.offsetWidth;dl.classList.add('pop');
+  gd.hidden=false;gpaint()});
+ // guide right above the player: what to do next + a big play button
+ const gd=document.createElement('div');gd.id='audGuide';gd.hidden=true;
+ gd.innerHTML='<p id="audGuideTx"></p><button type="button" id="audGuideBtn"></button><span class="agX" hidden><button type="button" data-m="bHalf" title="判定したテンポを半分にする">÷2</button><button type="button" data-m="bDbl" title="判定したテンポを倍にする">×2</button></span>';gd.querySelectorAll('.agX button').forEach(x=>x.addEventListener('click',()=>{const t=$$(x.dataset.m);t&&t.click()}));
+ au.parentNode.insertBefore(gd,au);
+ const gt=gd.querySelector('p'),gb=gd.querySelector('#audGuideBtn');
+ const gpaint=()=>{const auto=$$('autoBeat')&&$$('autoBeat').checked;
+  const BT=(window.__TB&&__TB.BT)||{};const st=BT.fileState,bp=BT.file?(Math.round(BT.file.bpm*BT.mult*10)/10).toFixed(1):'';
+  if(st==='busy'){gd.classList.remove('on');gt.textContent='曲を解析しています…';gb.hidden=true;gd.querySelector('.agX').hidden=true;return}
+  gb.hidden=false;gd.querySelector('.agX').hidden=st!=='ok';
+  if(au.paused){gd.classList.remove('on');
+   gt.textContent=st==='ok'?(auto?'判定しました：'+bp+' BPM。再生すると、拍の頭も曲にぴったり合わせます。':'判定しました：'+bp+' BPM（自動で合わせるがオフのため、テンポは変えていません）'):st==='fail'?'拍をうまく判定できませんでした。BPMを手で合わせてください。':'読み込みました。再生して確かめられます。';
+   gb.textContent=st==='ok'&&auto?'▶ 再生して拍を合わせる':'▶ 再生する'}
+  else{gd.classList.add('on');gt.textContent=st==='ok'&&auto?'曲に合わせて動いています（'+bp+' BPM）':'再生中です。';gb.textContent='❚❚ 一時停止'}};
+ window.addEventListener('tb-filebeat',()=>{if(name)gpaint()});
+ ['bHalf','bDbl'].forEach(i=>$$(i)&&$$(i).addEventListener('click',()=>setTimeout(()=>{if(name)gpaint()},0)));
+ gb.addEventListener('click',()=>{if(au.paused)au.play().catch(()=>{});else au.pause()});
+ ['play','pause','ended'].forEach(ev=>au.addEventListener(ev,()=>{if(name)gpaint()}));
+ $$('autoBeat')&&$$('autoBeat').addEventListener('change',()=>{if(name)gpaint()});
+ au.addEventListener('loadedmetadata',()=>{if(name)paint()});
+}
+}
 {// the export dialog opens/closes over the clear-glass export button: re-take its backdrop picture once the dim is gone (a stale picture left it grey)
  const dlg=document.getElementById('xDlg');if(dlg){const kick=()=>[30,180,450,900].forEach(t=>setTimeout(()=>dispatchEvent(new Event('resize')),t));new MutationObserver(kick).observe(dlg,{attributes:true,attributeFilter:['hidden','class','style']})}}
 {// export progress: the run button fills with light like liquid rising in the glass
