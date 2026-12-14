@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Figtree:wght@600;700&family=Michroma&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfbfc;--stage:#ececee;--ink:#262d3b;--mute:#6a7183;--line:rgba(0,0,0,.08);--r:16px;--blue:#4b6fb8}
 *{box-sizing:border-box;min-width:0}
@@ -33,24 +33,22 @@ header{padding-top:26px;padding-bottom:8px}
 h1{font-size:clamp(22px,3.4vw,28px);line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
 .lead{color:var(--mute);margin:0 0 16px;max-width:780px}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn,.ed{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;font:700 15px/1.3 Figtree,Geist,"Noto Sans JP",sans-serif;color:var(--ink);
- background:linear-gradient(180deg,rgba(214,229,255,.75),rgba(185,213,255,.45));border:1px solid rgba(255,255,255,.9);
- box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(255,255,255,.55),0 1px 2px rgba(38,45,59,.08),0 8px 22px rgba(75,111,184,.16);transition:transform .15s,box-shadow .15s}
-.btn:hover,.ed:hover{transform:translateY(-1px);box-shadow:inset 0 1px 1px #fff,inset 0 -3px 8px rgba(255,255,255,.55),0 2px 4px rgba(38,45,59,.1),0 12px 26px rgba(75,111,184,.22)}
-.btn.sub,.dl{background:#fff;border:1px solid rgba(0,0,0,.06);box-shadow:inset 0 1px 1px #fff,0 1px 2px rgba(38,45,59,.06),0 6px 16px rgba(38,45,59,.08)}
+.btn,.ed,.dl{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;color:var(--ink);font:600 14px/1.3 Geist,"Noto Sans JP","Hiragino Sans",sans-serif;border:0;transition:background .15s}
+.btn,.ed{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08)}
+.btn:hover,.ed:hover{background:#f7f8fa}
+.btn.sub,.dl{background:rgba(0,0,0,.05);box-shadow:none;font-weight:800;font-size:12.5px}
+.btn.sub:hover,.dl:hover{background:rgba(0,0,0,.08)}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .card{background:var(--stage);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:10px}
 video{display:block;width:100%;aspect-ratio:16/9;background:#0b0b0c;border-radius:12px}
 .info{display:flex;flex-direction:column;gap:8px;flex:1;padding:0 2px}
 .ttl{margin:0;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
-.no{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px/1 Geist,sans-serif}
+.no{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--mute);font:800 16px/1 Geist,sans-serif;letter-spacing:-.01em;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.08)}
 .set{margin:0;font-size:13px;color:var(--mute);line-height:1.6;flex:1}
 .sw i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .acts{display:grid;grid-template-columns:1fr;gap:8px}
-.ed,.dl{width:100%;min-height:46px;padding:0 16px}
-.dl{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;text-decoration:none;color:var(--ink);font:700 14px/1.3 Figtree,Geist,"Noto Sans JP",sans-serif}
+.ed,.dl{width:100%;padding:0 14px}
 .dl small{font:500 12px Geist,sans-serif;color:var(--mute);margin-left:4px}
-.dl:hover{background:#f6f7fa}
 .panel{background:var(--stage);border-radius:var(--r);padding:18px 22px;margin-top:12px}
 h2{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:10px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 36px}
@@ -59,7 +57,7 @@ ul{padding-left:1.3em;margin:0 0 8px} li{margin:0 0 6px}
 a:focus-visible,.dl:focus-visible,.ed:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 footer{padding-top:18px;padding-bottom:32px;font:600 12px/1.4 Geist,sans-serif;letter-spacing:.08em;color:var(--mute)}
 footer p{margin:0} footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){video{display:none}.btn,.ed{transition:none}}
+@media (prefers-reduced-motion:reduce){video{display:none}.btn,.ed,.dl{transition:none}}
 </style>
 </head>
 <body>
@@ -67,51 +65,51 @@ footer p{margin:0} footer a{color:inherit}
 <main>
 <section class="hero"><h1>クリスマスの動く文字 20種</h1>
 <p class="lead">配信画面や動画にそのまま重ねられる、背景が透明な動画（WebM）です。登録なし・無料で使えます。どれも無料ツール「TYPE BPM」で作っていて、「TYPE BPMで編集」から同じ設定のまま文字を変えて、自分用に作り直せます。</p>
-<div class="top"><a class="btn" href="TYPE_BPM_christmas20.zip" download data-item="all">20種まとめてダウンロード（29MB）</a><a class="btn sub" href="../?utm_source=xmas">TYPE BPMで自分の文字を作る</a></div></section>
+<div class="top"><a class="btn sub" href="TYPE_BPM_christmas20.zip" download data-item="all">20種まとめてダウンロード（29MB）</a><a class="btn" href="../?utm_source=xmas">TYPE BPMで自分の文字を作る</a></div></section>
 <ul class="grid">
 <li class="card">
 <video src="prev/01.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
-<div class="info"><p class="ttl"><span class="no">01</span>Merry Christmas</p>
+<div class="info"><p class="ttl"><span class="no">1</span>Merry Christmas</p>
 <p class="set">DM Serif Display / 動き 030 Twinkle / BPM 100 / <span class="sw"><i style="background:#e8c77a"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=Merry%20Christmas&amp;f=DM%20Serif%20Display&amp;w=400&amp;m=030&amp;bpm=100&amp;c=e8c77a&amp;utm_source=xmas" data-edit="01">TYPE BPMで編集</a><a class="dl" href="files/c01_merry_christmas_serif.webm" download data-item="01">ダウンロード<small>（WebM・1.3MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/02.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
-<div class="info"><p class="ttl"><span class="no">02</span>Merry Christmas</p>
+<div class="info"><p class="ttl"><span class="no">2</span>Merry Christmas</p>
 <p class="set">Michroma・字間8 / 動き 044 Clone / BPM 38 / <span class="sw"><i style="background:#f3f1ec"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=Merry%20Christmas&amp;f=Michroma&amp;w=400&amp;m=044&amp;bpm=38&amp;ls=8&amp;amp=60&amp;c=f3f1ec&amp;utm_source=xmas" data-edit="02">TYPE BPMで編集</a><a class="dl" href="files/c02_merry_christmas_line.webm" download data-item="02">ダウンロード<small>（WebM・4.6MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/03.mp4" muted loop playsinline autoplay preload="metadata" aria-label="MERRY XMAS の見本"></video>
-<div class="info"><p class="ttl"><span class="no">03</span>MERRY XMAS</p>
+<div class="info"><p class="ttl"><span class="no">3</span>MERRY XMAS</p>
 <p class="set">Dela Gothic One / 動き 006 Flip Up / BPM 76 / <span class="sw"><i style="background:#e0565b"></i><i style="background:#4fa36b"></i><i style="background:#f3f1ec"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=MERRY%20XMAS&amp;f=Dela%20Gothic%20One&amp;w=400&amp;m=006&amp;bpm=76&amp;c=e0565b%2C4fa36b%2Cf3f1ec&amp;utm_source=xmas" data-edit="03">TYPE BPMで編集</a><a class="dl" href="files/c03_merry_xmas_pop.webm" download data-item="03">ダウンロード<small>（WebM・0.2MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/04.mp4" muted loop playsinline autoplay preload="metadata" aria-label="メリークリスマス の見本"></video>
-<div class="info"><p class="ttl"><span class="no">04</span>メリークリスマス</p>
+<div class="info"><p class="ttl"><span class="no">4</span>メリークリスマス</p>
 <p class="set">Zen Maru Gothic 900・字間10 / 動き 005 Spring / BPM 100 / <span class="sw"><i style="background:#e0565b"></i><i style="background:#4fa36b"></i><i style="background:#f3f1ec"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=%E3%83%A1%E3%83%AA%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9&amp;f=Zen%20Maru%20Gothic&amp;w=900&amp;m=005&amp;bpm=100&amp;ls=10&amp;amp=70&amp;c=e0565b%2C4fa36b%2Cf3f1ec&amp;utm_source=xmas" data-edit="04">TYPE BPMで編集</a><a class="dl" href="files/c04_merry_kana_maru.webm" download data-item="04">ダウンロード<small>（WebM・0.6MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/05.mp4" muted loop playsinline autoplay preload="metadata" aria-label="メリークリスマス の見本"></video>
-<div class="info"><p class="ttl"><span class="no">05</span>メリークリスマス</p>
+<div class="info"><p class="ttl"><span class="no">5</span>メリークリスマス</p>
 <p class="set">Kaisei Decol 700・字間10 / 動き 030 Twinkle / BPM 100 / <span class="sw"><i style="background:#e8c77a"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=%E3%83%A1%E3%83%AA%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9&amp;f=Kaisei%20Decol&amp;w=700&amp;m=030&amp;bpm=100&amp;ls=10&amp;c=e8c77a&amp;utm_source=xmas" data-edit="05">TYPE BPMで編集</a><a class="dl" href="files/c05_merry_kana_gold.webm" download data-item="05">ダウンロード<small>（WebM・1.1MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/06.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
-<div class="info"><p class="ttl"><span class="no">06</span>Merry Christmas</p>
+<div class="info"><p class="ttl"><span class="no">6</span>Merry Christmas</p>
 <p class="set">Mountains of Christmas 700 / 動き 049 Puppet / BPM 76 / <span class="sw"><i style="background:#e0565b"></i><i style="background:#4fa36b"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=Merry%20Christmas&amp;f=Mountains%20of%20Christmas&amp;w=700&amp;m=049&amp;bpm=76&amp;c=e0565b%2C4fa36b&amp;utm_source=xmas" data-edit="06">TYPE BPMで編集</a><a class="dl" href="files/c06_mountains_merry.webm" download data-item="06">ダウンロード<small>（WebM・3.9MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/07.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
-<div class="info"><p class="ttl"><span class="no">07</span>Merry Christmas</p>
+<div class="info"><p class="ttl"><span class="no">7</span>Merry Christmas</p>
 <p class="set">Pacifico / 動き 017 Echo / BPM 76 / <span class="sw"><i style="background:#e0565b"></i><i style="background:#4fa36b"></i><i style="background:#f3f1ec"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=Merry%20Christmas&amp;f=Pacifico&amp;w=400&amp;m=017&amp;bpm=76&amp;c=e0565b%2C4fa36b%2Cf3f1ec&amp;utm_source=xmas" data-edit="07">TYPE BPMで編集</a><a class="dl" href="files/c07_pacifico_merry.webm" download data-item="07">ダウンロード<small>（WebM・3.4MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/08.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Merry Christmas の見本"></video>
-<div class="info"><p class="ttl"><span class="no">08</span>Merry Christmas</p>
+<div class="info"><p class="ttl"><span class="no">8</span>Merry Christmas</p>
 <p class="set">Great Vibes / 動き 036 Shine / BPM 100 / <span class="sw"><i style="background:#e8c77a"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=Merry%20Christmas&amp;f=Great%20Vibes&amp;w=400&amp;m=036&amp;bpm=100&amp;c=e8c77a&amp;utm_source=xmas" data-edit="08">TYPE BPMで編集</a><a class="dl" href="files/c08_greatvibes_merry.webm" download data-item="08">ダウンロード<small>（WebM・1.7MB）</small></a></div></div></li>
 <li class="card">
 <video src="prev/09.mp4" muted loop playsinline autoplay preload="metadata" aria-label="MERRY CHRISTMAS の見本"></video>
-<div class="info"><p class="ttl"><span class="no">09</span>MERRY CHRISTMAS</p>
+<div class="info"><p class="ttl"><span class="no">9</span>MERRY CHRISTMAS</p>
 <p class="set">Dela Gothic One / 動き 019 Edge Pulse / BPM 100 / <span class="sw"><i style="background:#f3f1ec"></i></span></p>
 <div class="acts"><a class="ed" href="../?t=MERRY%20CHRISTMAS&amp;f=Dela%20Gothic%20One&amp;w=400&amp;m=019&amp;bpm=100&amp;c=f3f1ec&amp;utm_source=xmas" data-edit="09">TYPE BPMで編集</a><a class="dl" href="files/c09_merry_christmas_stamp.webm" download data-item="09">ダウンロード<small>（WebM・1.1MB）</small></a></div></div></li>
 <li class="card">
@@ -172,7 +170,7 @@ footer p{margin:0} footer a{color:inherit}
 </ul>
 <p class="note">見本は暗い背景の上で再生しています。ダウンロードしたファイルは背景が透明です。1920×1080・30fps・ループ再生用。</p>
 
-<section class="panel"><h2 id="use"><span class="no">?</span>使い方と利用条件</h2>
+<section class="panel"><h2 id="use">使い方と利用条件</h2>
 <div class="cols">
 <div>
 <ul>
