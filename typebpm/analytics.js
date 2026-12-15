@@ -11,7 +11,16 @@
 	function gtag() { window.dataLayer.push(arguments); }
 	window.gtag = gtag;
 	gtag('js', new Date());
-	gtag('config', id);
+	// アプリごとの集計用（GA4 のコンテンツグループ）。olto-infra #7 の設計どおり content_group でアプリを区別する
+	// 自分のアクセスは、一度 ?internal=1 を付けて開くとこのブラウザでは internal として送る（GA4 のデータフィルタで除外）。?internal=0 で解除
+	var cfg = { content_group: 'typebpm' };
+	try {
+		var iq = new URLSearchParams(location.search).get('internal');
+		if (iq === '1') localStorage.setItem('olto_internal', '1');
+		else if (iq === '0') localStorage.removeItem('olto_internal');
+		if (localStorage.getItem('olto_internal') === '1') cfg.traffic_type = 'internal';
+	} catch (e) {}
+	gtag('config', id, cfg);
 	var s = document.createElement('script');
 	s.async = true;
 	s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;

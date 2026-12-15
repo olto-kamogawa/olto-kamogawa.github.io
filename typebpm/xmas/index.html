@@ -193,7 +193,8 @@ footer p{margin:0} footer a{color:inherit}
 <footer><p>created by OLTO KAMOGAWA ・ <a href="../?utm_source=xmas">TYPE BPM</a></p></footer>
 <script src="../analytics.js" data-ga="G-9BHD72N64T"></script>
 <script>
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-item],a[data-edit]');if(a&&window.gtag)gtag('event',a.dataset.edit?'tb_xmas_edit':'tb_xmas_dl',{item:a.dataset.edit||a.dataset.item})});
+// 素材のダウンロード・編集ボタン。GA4 の共通キー（item_id / cta_type / cta_place）で送る
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-item],a[data-edit]');if(!a||!window.gtag)return;var ed=!!a.dataset.edit;gtag('event',ed?'tb_xmas_edit':'tb_xmas_dl',{item_id:'xmas_'+(a.dataset.edit||a.dataset.item),cta_type:ed?'edit':'download',cta_place:'xmas'})});
 </script>
 </body>
 </html>
