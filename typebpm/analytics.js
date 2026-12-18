@@ -69,6 +69,32 @@
 		for (var k in p) d[k] = p[k];
 		try { fetch(logUrl, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }); } catch (e) {}
 	}
+	// 「書き出さずに使う」のURLコピー（tb_url_copy）と、OBSで開かれた回数（tb_live）も同じシートに1行ずつ残す（2026-12-18）
+	// 形式の列に copy-obs / copy-share / obs-live と書くので、書き出し（webm/gif/png）と区別して集計できる
+	function urlLog(name, p) {
+		var r;
+		if (name === 'tb_url_copy') {
+			r = settings();
+			r.format = p.kind === 'live' ? 'copy-obs' : 'copy-share';
+			r.res = r.fps = r.beats = r.bg = r.quality = '';
+		} else {
+			var q = new URLSearchParams(location.search), t = String(p.text || '').trim(), f = String(p.font || '');
+			r = {
+				format: 'obs-live', motion: (q.get('m') || '').slice(0, 3),
+				font: /^User /.test(f) ? '(upload)' : f.slice(0, 60), weight: q.get('w') || '',
+				color_mode: q.get('c') ? 'url' : '', bpm: Math.round(+p.bpm || 0), meter: '',
+				speed: q.get('sp') || '', amp: q.get('amp') || '', ls: q.get('ls') || '',
+				text: Array.from(t).slice(0, 100).join(''), text_len: Array.from(t).length, text_kind: kinds(t),
+				res: '', fps: '', beats: '', bg: 'transparent', quality: ''
+			};
+		}
+		rawLog(r);
+	}
+	var gtag0 = window.gtag;
+	window.gtag = function (a, b, c) {
+		if (a === 'event' && (b === 'tb_url_copy' || b === 'tb_live')) { try { urlLog(b, c || {}); } catch (e) {} }
+		return gtag0.apply(this, arguments);
+	};
 
 	// 書き出しの結果（画面のメッセージで判断する）
 	var last = '';
