@@ -105,8 +105,13 @@
 			var t = m.textContent;
 			if (t === last) return;
 			last = t;
-			var fmt = /WebM/.test(t) ? 'webm' : /PNG/.test(t) ? 'png' : /GIF/.test(t) ? 'gif' : '';
-			if (/保存しました/.test(t)) { var p = settings(); p.format = fmt; ev('tb_export', p); rawLog(p); }
+			var fmt = /WebM/.test(t) ? 'webm' : /MP4/.test(t) ? 'mp4' : /PNG/.test(t) ? 'png' : /GIF/.test(t) ? 'gif' : '';
+			if (/保存しました/.test(t)) {
+				var p = settings(); p.format = fmt;
+				// 「画像と合わせて書き出す」から書き出したときは、背景を image と記録する（2026-12-22）
+				var dl = $('xDlg'); if (dl && dl.classList.contains('icMode')) p.bg = 'image';
+				ev('tb_export', p); rawLog(p);
+			}
 			else if (/失敗|できませんでした|対応していません/.test(t)) ev('tb_export_fail', { reason: t.slice(0, 40) });
 			else if (/キャンセル/.test(t)) ev('tb_export_cancel');
 		}).observe(m, { childList: true, characterData: true, subtree: true });
@@ -114,7 +119,7 @@
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest && e.target.closest('button');
 		if (!b) return;
-		if (b.id === 'xOpen' || (b.classList.contains('go') && b.classList.contains('big'))) ev('tb_export_open');
+		if (b.id === 'xOpen' || (b.classList.contains('go') && b.classList.contains('big') && !b.classList.contains('icOpen'))) ev('tb_export_open');
 		else if (b.id === 'srcDesk') ev('tb_audio', { src: 'desktop' });
 	}, true);
 	document.addEventListener('change', function (e) {
