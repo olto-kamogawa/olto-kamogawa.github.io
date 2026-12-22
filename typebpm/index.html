@@ -300,7 +300,7 @@ footer p{color:#000;opacity:.6}
 .qs button[data-q=gif]{grid-column:1/-1}
 #qInfo{line-height:1.7}
 
-.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.fmts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .fmts button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border-radius:18px;padding:12px 14px;text-align:left;line-height:1.35;min-height:84px}
 .fmts button b{font-size:17px}
 .fmts button span{font-size:13px;font-weight:700}
@@ -815,7 +815,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
     <div class="fmts" id="fmts" role="radiogroup" aria-label="書き出す形式">
       <button role="radio" data-f="webm" aria-checked="true"><b>動画</b><span>透過WebM</span><small>編集ソフト・配信・Web</small></button>
       <button role="radio" data-f="png" aria-checked="false"><b>連番PNG</b><span>ZIPにまとめる</span><small>無劣化・編集素材向け</small></button>
-      <button role="radio" data-f="gif" aria-checked="false"><b>GIF</b><span>ループ画像</span><small>SNS・チャットに貼る</small></button>
+      <button role="radio" data-f="gif" aria-checked="false"><b>GIF</b><span>ループ画像</span><small>SNS・チャットに貼る</small></button><button role="radio" data-f="mp4" aria-checked="false"><b>MP4</b><span>背景つき動画</span><small>X・インスタにそのまま投稿</small></button>
     </div>
     <div class="row">
       <select id="xRes" aria-label="解像度"><option value="1920x1080">1920×1080</option><option value="1080x1920">1080×1920（縦）</option><option value="1080x1080">1080×1080</option><option value="1280x720">1280×720</option></select>
@@ -824,7 +824,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
     <label for="xBeats">長さ（拍）<span id="xSec" class="hint"></span></label>
     <input type="number" id="xBeats" min="1" max="128" value="8">
     <label for="xBg">背景</label>
-    <select id="xBg"><option value="">透過（編集ソフト・Web向け）</option><option value="#000000">黒</option><option value="#00b140">グリーンバック</option><option value="#ffffff">白</option></select>
+    <select id="xBg"><option value="">透過（編集ソフト・Web向け）</option><option value="#000000">黒</option><option value="#00b140">グリーンバック</option><option value="#ffffff">白</option><option value="img">手持ちの画像</option></select><div id="tbBgRow" class="tbBgRow" hidden><img id="tbBgThumb" alt=""><span id="tbBgName"></span><button type="button" id="tbBgPick">画像を変える</button></div><input type="file" id="tbBgFile" accept="image/*" hidden><p class="hint" id="tbBgNote" hidden></p>
     <div id="qBox" class="qBox"><label>画質</label>
     <div class="qs" id="qs" role="radiogroup" aria-label="画質"></div></div>
     <p class="hint" id="qInfo"></p>
@@ -1405,7 +1405,8 @@ $('aud').addEventListener('play',async()=>{
 });
 
 // ---- video export (all in the browser) ----
-function renderer(W,H){const bgc=$('xBg').value;
+function renderer(W,H){return window.__TB_RENDER?window.__TB_RENDER(W,H,renderer0):renderer0(W,H)}
+function renderer0(W,H){const bgc=$('xBg').value;
   const c=document.createElement('canvas');const T={c,W,H,fixed:true,text:S.text,k:S.pat-1};syncEng();layout(T);
   return {c,draw(sec){drawTile(T,sec*S.bpm/60,{floor:false,bg:bgc})}};
 }
@@ -1537,6 +1538,7 @@ async function exportPng(){
 }
 $('qs').innerHTML=QS.filter(Q=>Q.mbps).map(Q=>`<button role="radio" data-q="${Q.id}" aria-checked="false"><b>${Q.name}</b><span>${Q.use}</span></button>`).join('');
 let fmt='webm',wq='std';
+window.__TBX={get fmt(){return fmt},get q(){return q},get busy(){return busy},set busy(v){busy=v},QS,bitrate:(...a)=>bitrate(...a),xParams:()=>xParams(),save_:(b,n)=>save_(b,n),fname:()=>fname(),qInfo:()=>qInfo(),renderer:(W,H)=>renderer(W,H),S};
 $('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;q=wq=b.dataset.q;qInfo()});
 $('fmts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.f;q=fmt==='png'?'lossless':fmt==='gif'?'gif':wq;
   $('fmts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));$('qBox').hidden=fmt!=='webm';$('xFps').hidden=fmt==='gif';$('gifFps').hidden=fmt!=='gif';
@@ -1567,7 +1569,7 @@ const L=document.createElement('div');L.className='lcol';const RC=document.creat
 const sec=(id,n,t,sub)=>{const x=document.createElement('section');x.className='step';x.id=id;x.innerHTML=`<h2 class="stH"><i>${n}</i><span>${t}</span></h2>`+(sub?`<p class="stSub">${sub}</p>`:'');RC.appendChild(x);return x};
 // left: preview, export, summary
 L.appendChild(document.querySelector('.stage'));
-const xo=$('xOpen');xo.innerHTML=xo.querySelector('svg').outerHTML+'<span>書き出す</span><small>動画（透過WebM）・連番PNG・GIF</small>';L.appendChild(xo);
+const xo=$('xOpen');xo.innerHTML=xo.querySelector('svg').outerHTML+'<span>書き出す</span><small>透過WebM・MP4・連番PNG・GIF</small>';L.appendChild(xo);
 const sm=document.createElement('div');sm.className='sum';sm.innerHTML='<h3>今の設定<small>押すとその設定へ移動します</small></h3>'+
  [['st1','1','文字','sm1'],['st3','2','フォント','sm3'],['st2','3','動き','sm2'],['st4','4','テンポ','sm5']].map(([g,n,t,id])=>`<button data-go="${g}"><b><i>${n}</i>${t}</b><span id="${id}"></span><em>変更 ›</em></button>`).join('');
 L.appendChild(sm);
@@ -3093,5 +3095,64 @@ var n=0;(function add(){var pop=document.getElementById('fxFontPop'),tabs=pop&&p
  a.addEventListener('click',function(){try{window.gtag&&gtag('event','tb_font_promo',{font:'Block mallow',free:free?'1':'0'})}catch(e){}});
  tabs.parentNode.insertBefore(d,tabs);
 })();})();</script>
+<script>/*__TB_BGMP4__*/(function(){if(window.__TB_LIVE)return;
+var $=function(i){return document.getElementById(i)};
+var X=window.__TBX,S=X.S;function F(){return X.fmt}
+var css=document.createElement('style');css.textContent=
+'.tbBgRow{display:flex;align-items:center;gap:10px;margin:6px 0 2px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.05)}'+
+'.tbBgRow img{width:56px;height:32px;object-fit:cover;border-radius:6px;flex:none}'+
+'.tbBgRow span{flex:1;min-width:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'.tbBgRow button{flex:none;min-height:32px;padding:0 12px;border-radius:999px;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.12);font-size:12.5px;font-weight:800;color:var(--k-ink,#262d3b)}'+
+'';
+document.head.appendChild(css);
+var BG=null,prev='';var sel=$('xBg'),stage=document.querySelector('.stage');
+function showStage(){if(!stage)return;if(BG&&sel.value==='img'){stage.style.setProperty('background','#0b0b0c url("'+BG.url+'") center/cover no-repeat','important');stage.style.setProperty('background-blend-mode','normal','important')}else{stage.style.removeProperty('background');stage.style.removeProperty('background-blend-mode')}}
+function row(){$('tbBgRow').hidden=!(sel.value==='img'&&BG);if(BG){$('tbBgThumb').src=BG.url;$('tbBgName').textContent=BG.name}showStage();note()}
+function note(){var n=$('tbBgNote');var t='';
+ if(F()==='mp4'&&!sel.value)t='MP4は透過できないため、背景を選んでください（このままだと黒になります）。';
+ else if(sel.value==='img')t='画像は書き出すサイズに合わせて、はみ出す分を切り取ります（中央合わせ）。画像はブラウザの中だけで使い、送信しません。';
+ n.textContent=t;n.hidden=!t}
+function pick(){$('tbBgFile').value='';$('tbBgFile').click()}
+$('tbBgFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f){if(!BG){sel.value=prev;sel.dispatchEvent(new Event('change'))}return}
+ var url=URL.createObjectURL(f),im=new Image();im.onload=function(){if(BG)URL.revokeObjectURL(BG.url);BG={img:im,url:url,name:f.name};sel.value='img';row();try{window.gtag&&gtag('event','tb_bg_image',{w:im.naturalWidth,h:im.naturalHeight})}catch(e){}};im.src=url});
+window.addEventListener('focus',function(){setTimeout(function(){if(sel.value==='img'&&!BG){sel.value=prev;sel.dispatchEvent(new Event('change'))}},400)});
+sel.addEventListener('change',function(){if(sel.value==='img'){if(!BG)pick()}else prev=sel.value;row()});
+$('tbBgPick').addEventListener('click',pick);
+// プレビューに画像をドロップしても背景にできる
+if(stage){stage.addEventListener('dragover',function(e){if([].some.call(e.dataTransfer.items||[],function(i){return i.type.indexOf('image/')===0})){e.preventDefault()}});
+ stage.addEventListener('drop',function(e){var f=[].find.call(e.dataTransfer.files||[],function(x){return x.type.indexOf('image/')===0});if(!f)return;e.preventDefault();e.stopPropagation();
+  var url=URL.createObjectURL(f),im=new Image();im.onload=function(){if(BG)URL.revokeObjectURL(BG.url);BG={img:im,url:url,name:f.name};sel.value='img';sel.dispatchEvent(new Event('change'))};im.src=url})}
+// 書き出し: 画像を下に敷いた canvas を返す
+window.__TB_RENDER=function(W,H,_r){var bgImg=sel.value==='img'&&BG;var forceBlack=F()==='mp4'&&!sel.value;
+ if(!bgImg&&!forceBlack)return _r(W,H);
+ var keep=sel.value;if(bgImg)sel.value='';if(forceBlack)sel.value='#000000';var base;try{base=_r(W,H)}finally{sel.value=keep}
+ if(!bgImg)return base;
+ var C=document.createElement('canvas');C.width=W;C.height=H;var x=C.getContext('2d',{willReadFrequently:true});
+ var iw=BG.img.naturalWidth,ih=BG.img.naturalHeight,k=Math.max(W/iw,H/ih),dw=iw*k,dh=ih*k;
+ return {c:C,draw:function(sec){base.draw(sec);x.clearRect(0,0,W,H);x.drawImage(BG.img,(W-dw)/2,(H-dh)/2,dw,dh);x.drawImage(base.c,0,0,W,H)}}};
+// MP4
+function loadMux(){return window.Mp4Muxer?Promise.resolve():new Promise(function(ok,ng){var t=document.createElement('script');t.src='mp4-muxer.min.js';t.onload=ok;t.onerror=function(){ng(new Error('MP4の部品を読み込めませんでした'))};document.head.appendChild(t)})}
+async function pickCodec(W,H,fps,br){var cs=['avc1.640034','avc1.640028','avc1.4d0028','avc1.42003e','avc1.42001f'];
+ for(var i=0;i<cs.length;i++){var c={codec:cs[i],width:W,height:H,bitrate:br,framerate:fps,avc:{format:'avc'}};try{var r=await VideoEncoder.isConfigSupported(c);if(r.supported)return c}catch(e){}}return null}
+async function exportMp4(){if(X.busy)return;var msg=$('xMsg');
+ if(!window.VideoEncoder){msg.textContent='このブラウザはMP4書き出しに対応していません。ChromeかEdgeの新しい版でお試しください。';return}
+ X.busy=true;try{await loadMux();var p=X.xParams(),W=p.W,H=p.H,fps=p.fps,frames=p.frames;
+  var Q=X.QS.find(function(x){return x.id===X.q})||X.QS.find(function(x){return x.id==='std'});var br=Math.round(X.bitrate(Q,W,H,fps));
+  var cfg=await pickCodec(W,H,fps,br);if(!cfg)throw new Error('この解像度のMP4に対応していません');
+  await document.fonts.load('40px "'+S.font+'"',S.text);
+  var r=X.renderer(W,H);var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H,frameRate:fps},fastStart:'in-memory'});
+  var err=null;var enc=new VideoEncoder({output:function(ch,meta){mux.addVideoChunk(ch,meta)},error:function(e){err=e}});enc.configure(cfg);
+  for(var f=0;f<frames;f++){if(err)throw err;r.draw(f/fps);var vf=new VideoFrame(r.c,{timestamp:Math.round(f*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(vf,{keyFrame:f%(fps*2)===0});vf.close();
+   while(enc.encodeQueueSize>8)await new Promise(function(z){setTimeout(z,5)});
+   msg.textContent='MP4作成中… '+(f+1)+'/'+frames;if(f%4===0)await new Promise(function(z){setTimeout(z,0)})}
+  await enc.flush();if(err)throw err;mux.finalize();var blob=new Blob([mux.target.buffer],{type:'video/mp4'});
+  msg.textContent='保存の確認中…';X.busy=false;
+  var v=$('xPrev');v.hidden=false;v.src=URL.createObjectURL(blob);v.play().catch(function(){});
+  if(await X.save_(blob,X.fname()+'.mp4'))msg.textContent='MP4を保存しました（'+W+'×'+H+'・'+fps+'fps）。';
+  try{window.gtag&&gtag('event','tb_export_mp4',{bg:sel.value==='img'?'image':(sel.value||'black'),w:W,h:H})}catch(e){}
+ }catch(e){msg.textContent='書き出しに失敗しました: '+e.message}X.busy=false}
+$('xGo').addEventListener('click',function(e){if(F()!=='mp4')return;e.stopImmediatePropagation();$('xMsg').textContent='';exportMp4()},true);
+$('fmts').addEventListener('click',function(){setTimeout(function(){if(F()==='mp4'){$('qBox').hidden=false;$('xFps').hidden=false;$('gifFps').hidden=true;var g=$('xGo');((g.querySelector('.xGoL'))||g).textContent='MP4を書き出す';X.qInfo();$('qInfo').textContent='MP4（H.264）で書き出します。X・インスタなどにそのまま投稿できます（Chrome・Edge対応）。'}note()},0)});
+})();</script>
 </body>
 </html>
