@@ -3100,8 +3100,9 @@ var $=function(i){return document.getElementById(i)};
 var X=window.__TBX,S=X.S;function F(){return X.fmt}
 var dlg=$('xDlg'),mbox=dlg.querySelector('.mbox'),res=$('xRes'),sel=$('xBg'),fm=$('fmts');
 var css=document.createElement('style');css.textContent=
-'.icOpen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--k-ink,#262d3b);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;flex:none}'+
-'.icOpen svg{width:18px;height:18px}.icOpen small{font-size:11.5px;font-weight:700;color:var(--k-mute,#6a7183)}'+
+'.goWrap.icWrap{position:relative!important;bottom:auto!important;top:auto!important;order:0!important;flex:none;margin-top:2px}'+
+'.goWrap.icWrap .go.big.icOpen{position:relative!important;top:auto!important;bottom:auto!important;order:0!important;box-shadow:none!important;background:rgba(255,186,140,.32)!important;--glass-tint:#ffc49a}'+
+'.icOpen svg{width:22px;height:22px}'+
 '#icBox{display:flex;flex-direction:column;gap:12px}#icBox[hidden],.icH[hidden]{display:none!important}'+
 '.icH{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:14px;font-weight:800;color:var(--k-ink,#262d3b)}'+
 '.icN{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#8a90a0;font-size:12.5px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.1);flex:none}'+
@@ -3121,11 +3122,11 @@ var css=document.createElement('style');css.textContent=
 '#xDlg.icMode .mbox{width:min(700px,100%)}#xDlg.icMode .fmts{grid-template-columns:repeat(2,minmax(0,1fr))!important}'+
 '.icHide{display:none!important}';
 document.head.appendChild(css);
-var IC={img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>',
+var IC={img:'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>',
  h:'<svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',v:'<svg viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',s:'<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'};
 // 書き出すボタンの下に「画像と合わせて書き出す」
-var ob=document.createElement('button');ob.type='button';ob.className='icOpen';ob.innerHTML=IC.img+'<span>画像と合わせて書き出す</span><small>MP4・GIF</small>';
-(function place(n){var xo=$('xOpen'),w=xo&&xo.closest('.goWrap'),u=document.querySelector('.tbUrl');if((!w||!u)&&n<15)return setTimeout(function(){place(n+1)},200);var a=w||xo;a.parentNode.insertBefore(ob,a.nextSibling)})(0);
+var ob=document.createElement('button');ob.type='button';ob.className='go big icOpen';ob.innerHTML=IC.img+'<span>画像と合わせて書き出す</span><small>MP4・GIF（X・インスタにそのまま投稿）</small>';var ow=document.createElement('div');ow.className='goWrap icWrap';ow.appendChild(ob);
+(function place(n){var xo=$('xOpen'),w=xo&&xo.closest('.goWrap'),u=document.querySelector('.tbUrl');if((!w||!u)&&n<15)return setTimeout(function(){place(n+1)},200);var a=w||xo;a.parentNode.insertBefore(ow,a.nextSibling);try{window.LiquidGlass&&LiquidGlass.layer(ob,{material:'clear',tint:.18})}catch(e){}})(0);
 // 画像モードの中身
 var box=document.createElement('div');box.id='icBox';box.hidden=true;box.innerHTML=
  '<div class="icH"><span class="icN">1</span>画像を選ぶ</div>'+
