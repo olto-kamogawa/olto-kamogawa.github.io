@@ -752,7 +752,7 @@ footer .credit{margin:0;padding-right:max(1.2vw,16px)!important;font:600 12px/1.
 
     <div class="textbar">
       <label for="txt">Text</label>
-      <input type="text" id="txt" value="TYPE BPM" maxlength="40">
+      <textarea id="txt" rows="1" maxlength="40" spellcheck="false" aria-label="文字">TYPE BPM</textarea>
       <button id="fontBtn" aria-expanded="false" aria-controls="fontPop"><span class="aa">FONT</span><span id="fontName">Dela Gothic One</span><span class="fdots" id="fontDots"></span></button>
       <div class="fontPop" id="fontPop">
         <div class="mhead"><b>FONT<small>フォントと色</small></b><button id="fontClose" aria-label="閉じる">×</button></div>
@@ -1023,11 +1023,16 @@ const fontCss=()=>'"'+ENG.font+'",sans-serif';
 function layout(T){
   if(T.fixed){T.dpr=1;T.c.width=T.W;T.c.height=T.H}else{const dpr=Math.min(2,window.devicePixelRatio||1),r=T.c.getBoundingClientRect();
   T.W=Math.max(10,r.width);T.H=Math.max(10,r.height);T.c.width=Math.round(T.W*dpr);T.c.height=Math.round(T.H*dpr);T.dpr=dpr}
-  const x=T.c.getContext('2d');T.x=x;T.chars=[...(T.text??text)];
-  x.font=`${ENG.weight||400} 100px ${fontCss()}`;const w100=T.chars.map(ch=>x.measureText(ch).width),tot=w100.reduce((a,v)=>a+v,0)||1;
-  const LS=Math.max(-.5,+ENG.ls||0),gp=Math.max(0,T.chars.length-1),tl=Math.max(1,tot+LS*100*gp);
-  T.h=Math.min(T.W*.78*100/tl,T.H*.34);T.ws=w100.map(v=>v*T.h/100);T.tw=tl*T.h/100;
-  T.base=T.H*.66;let left=(T.W-T.tw)/2;T.cx=T.ws.map(w=>{const c=left+w/2;left+=w+LS*T.h;return c});
+  const x=T.c.getContext('2d');T.x=x;
+  const L=[];{let cur=[];for(const ch of String(T.text??text).replace(/\r/g,'')){if(ch==='\n'){L.push(cur);cur=[]}else cur.push(ch)}L.push(cur)}
+  while(L.length>1&&!L[L.length-1].length)L.pop();while(L.length>1&&!L[0].length)L.shift();const NL=L.length;
+  T.chars=L.flat();if(!T.chars.length){T.chars=[' '];L[0]=[' ']}
+  x.font=`${ENG.weight||400} 100px ${fontCss()}`;const LS=Math.max(-.5,+ENG.ls||0);
+  const WL=L.map(l=>l.map(ch=>x.measureText(ch).width)),TLs=WL.map(w=>Math.max(1,w.reduce((a,v)=>a+v,0)+LS*100*Math.max(0,w.length-1))),tl=Math.max(...TLs);
+  T.h=NL===1?Math.min(T.W*.78*100/tl,T.H*.34):Math.min(T.W*.78*100/tl,T.H*.62/(NL*1.15));T.ws=WL.flat().map(v=>v*T.h/100);T.tw=tl*T.h/100;
+  const lh=T.h*1.15,cy=NL===1?T.H*.66-T.h*.385:T.H*.5;T.cx=[];const B=[];let k0=0;
+  L.forEach((l,k)=>{const bl=cy+(k-(NL-1)/2)*lh+T.h*.385;let left=(T.W-TLs[k]*T.h/100)/2;l.forEach(()=>{const w=T.ws[k0++];T.cx.push(left+w/2);left+=w+LS*T.h;B.push(bl)})});
+  T.bases=NL>1?B:null;T.base=NL>1?B[B.length-1]:T.H*.66;T.lines=NL;T.y0=(NL>1?B[0]:T.base)-T.h*.8;T.y1=T.base+T.h*.03;
 }
 const off=document.createElement('canvas'),ox=off.getContext('2d');
 
@@ -1079,11 +1084,12 @@ function drawTile(T,b,o={}){
   // pixelate: draw to offscreen at low res
   if(s0.pix!=null){
     const k=Math.max(1,Math.round(1+s0.pix*14));off.width=Math.ceil(T.W/k);off.height=Math.ceil(T.H/k);
-    ox.setTransform(1/k,0,0,1/k,0,0);ox.clearRect(0,0,T.W,T.H);S.forEach((s,i)=>drawLetter(ox,T,i,s,b));
+    ox.setTransform(1/k,0,0,1/k,0,0);ox.clearRect(0,0,T.W,T.H);S.forEach((s,i)=>{if(T.bases)T.base=T.bases[i];drawLetter(ox,T,i,s,b)});if(T.bases)T.base=T.bases[T.bases.length-1];
     X.imageSmoothingEnabled=false;X.drawImage(off,0,0,off.width,off.height,0,0,off.width*k,off.height*k);X.imageSmoothingEnabled=true;return;
   }
   if(EX.under)EX.under(X,T,b,S,col=>S.forEach((s,i)=>drawLetter(X,T,i,s,b,{col})));
   for(let i=0;i<n;i++){
+    if(T.bases)T.base=T.bases[i];
     const s=S[i];
     if(s.trail){const tr=s.trail===true?{k:5,d:.035,a:.5}:s.trail;for(let k=tr.k;k>=1;k--){let bb=b-k*tr.d;if(tr.step)bb=Math.floor(bb/tr.step)*tr.step;const sp=P({i,n,b:bb,h,cx:T.cx[i],center,W:T.W});const al=tr.a*(1-k/(tr.k+1));drawLetter(x,T,i,{...sp,glow:0,trail:null},b,{alpha:al,col:tr.hue?hsl(i*30+k*40+b*40,95,62):undefined,comp:tr.add?'lighter':undefined,outline:tr.outline,scale:tr.shrink?1-k/(tr.k+3):1})}}
     if(s.echo!=null){const f=s.echo;drawLetter(x,T,i,{...s,glow:0},b,{scale:1+eOut(f)*.9,alpha:(1-f)*.45})}
@@ -1100,6 +1106,7 @@ function drawTile(T,b,o={}){
     if(s.dust){const f=fr(b-i*.08);if(f<.3){const u=f/.3;x.fillStyle=`rgba(220,220,220,${.7*(1-u)})`;for(let k=0;k<6;k++){const dir=k<3?-1:1,sp=.3+.7*hash(i,k);x.beginPath();x.arc(T.cx[i]+dir*(T.ws[i]*.35+eOut(u)*h*.45*sp),T.base-eOut(u)*h*.12*hash(k,i)-h*.02,h*.035*(1-u*.5),0,TAU);x.fill()}}}
     if(s.stars!=null&&s.stars<.6){const u=s.stars/.6;x.fillStyle=COLS[(i+2)%COLS.length];x.globalAlpha=1-u;for(let k=0;k<4;k++){const a=TAU*hash(i*3+k,Math.floor(b)),d=eOut(u)*h*.9;star(x,T.cx[i]+Math.cos(a)*d,T.base-h*.5+Math.sin(a)*d+u*u*h*.3,h*.09*(1-u*.4))}x.globalAlpha=1}
   }
+  if(T.bases)T.base=T.bases[T.bases.length-1];
   if(EX.post){x.save();x.globalCompositeOperation='source-atop';x.filter='none';EX.post(x,T,b,S);x.restore()}
   X.save();X.setTransform(1,0,0,1,0,0);X.drawImage(lay,0,0);X.restore();
   if(EX.over){X.save();EX.over(X,T,b,S);X.restore()}
@@ -1574,7 +1581,7 @@ const sm=document.createElement('div');sm.className='sum';sm.innerHTML='<h3>今�
  [['st1','1','文字','sm1'],['st3','2','フォント','sm3'],['st2','3','動き','sm2'],['st4','4','テンポ','sm5']].map(([g,n,t,id])=>`<button data-go="${g}"><b><i>${n}</i>${t}</b><span id="${id}"></span><em>変更 ›</em></button>`).join('');
 L.appendChild(sm);
 // 1 text
-const s1=sec('st1',1,'文字を入れる','動かしたい文字を入力します（40文字まで）。');s1.appendChild($('txt'));
+const s1=sec('st1',1,'文字を入れる','動かしたい文字を入力します（40文字まで）。Enterで改行できます（3行まで）。');s1.appendChild($('txt'));
 // 2 motion
 const s2=sec('st2',3,'動きを選ぶ',`全${THUMBS.length}種類。見本を押すとプレビューに反映されます。`);
 s2.appendChild($('patCats'));s2.appendChild($('pats'));
@@ -3050,7 +3057,7 @@ if(f&&dl&&au){
   else clr()}).observe(xm,{childList:true,characterData:true,subtree:true})}
 [['amp','動きの大きさ'],['lsR','文字間隔'],['bpm','BPM']].forEach(([id,l])=>{const e=$$(id);if(e)LiquidGlass.slider(e,l)});
 [['weight','太さ'],['meter','拍子'],['speed','動きの速さ'],['xRes','解像度'],['xFps','フレームレート'],['xBg','背景']].forEach(([id,l])=>{const e=$$(id);if(e)LiquidGlass.select(e,l)});
-const tx=$$('txt');if(tx){LiquidGlass.input(tx);const box=tx.previousElementSibling;const row=document.createElement('div');row.className='fxRow txRow';row.innerHTML='<span class="fxL">TEXT</span>';tx.parentNode.insertBefore(row,box);row.appendChild(box);row.appendChild(tx)}
+const tx=$$('txt');if(tx){const row=document.createElement('div');row.className='fxRow txRow';row.innerHTML='<span class="fxL">TEXT</span>';tx.parentNode.insertBefore(row,tx);const tb=document.createElement('div');tb.className='txBox';row.appendChild(tb);tb.appendChild(tx);const cb=document.createElement('button');cb.type='button';cb.className='txClr';cb.setAttribute('aria-label','消す');cb.textContent='×';tb.appendChild(cb);cb.addEventListener('click',()=>{tx.value='';tx.dispatchEvent(new Event('input',{bubbles:true}));tx.focus()})}
 const sg=document.querySelector('.fxSeg');if(sg)LiquidGlass.tabs(sg,'文字の色','aria-pressed',['単色','配色']);
 const ft=document.querySelector('.fxTabs');if(ft)LiquidGlass.tabs(ft,'フォントの種類','aria-selected');
 })();
@@ -3151,7 +3158,7 @@ var AR={h:16/9,v:9/16,s:1},RES={h:'1920x1080',v:'1080x1920',s:'1080x1080'};
 // 文字の範囲（キャンバスに対する割合）
 var mc=document.createElement('canvas');
 function geo(ar){var W=1000,H=Math.round(1000/ar);var T={c:mc,W:W,H:H,fixed:true,text:S.text};try{X.layout(T)}catch(e){return {px:.5,py:.5,hw:.3,hh:.1}}
- var y0=T.base-T.h*.8,y1=T.base+T.h*.03;return {px:.5,py:(y0+y1)/2/H,hw:T.tw/2/W,hh:(y1-y0)/2/H}}
+ var y0=T.y0!=null?T.y0:T.base-T.h*.8,y1=T.y1!=null?T.y1:T.base+T.h*.03;return {px:.5,py:(y0+y1)/2/H,hw:T.tw/2/W,hh:(y1-y0)/2/H}}
 function clamp(g){PL.s=Math.max(.3,Math.min(2.5,.94/(2*g.hw),.94/(2*g.hh),PL.s));var hx=Math.min(.5,g.hw*PL.s+.02),hy=Math.min(.5,g.hh*PL.s+.03);
  PL.dx=Math.max(hx-g.px,Math.min(1-hx-g.px,PL.dx));PL.dy=Math.max(hy-g.py,Math.min(1-hy-g.py,PL.dy))}
 function placedNow(){return Math.abs(PL.dx)>1e-4||Math.abs(PL.dy)>1e-4||Math.abs(PL.s-1)>1e-3}
@@ -3256,5 +3263,20 @@ $('xGo').addEventListener('click',function(e){if(!IM)return;
 fm.addEventListener('click',function(){setTimeout(function(){if(F()==='mp4'){$('qBox').hidden=false;$('xFps').hidden=false;$('gifFps').hidden=true;var g=$('xGo');((g.querySelector('.xGoL'))||g).textContent='MP4を書き出す';X.qInfo();$('qInfo').textContent='MP4（H.264）で書き出します。X・インスタなどにそのまま投稿できます（Chrome・Edge対応）。'}},0)});
 })();
 </script>
+<style>/*__TB_MULTILINE__*/
+.txRow textarea#txt{flex:1 1 200px;min-width:0;display:block;box-sizing:border-box;resize:none;overflow:hidden;border:0;outline:0;margin:0;
+ background:#fff;color:var(--k-ink,#262d3b);font:500 18px/1.45 "Figtree","Zen Kaku Gothic New",sans-serif;padding:12px 20px;min-height:50px;border-radius:25px;
+ box-shadow:0 2px 10px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.05)}
+.txRow textarea#txt:focus{box-shadow:0 2px 10px rgba(0,0,0,.08),0 0 0 2px #3291ff}
+.txRow .txClr{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--k-ink,#262d3b);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.txRow .txBox{display:flex;align-items:flex-start;gap:12px;min-width:0}.txRow .txClr{margin-top:2px}.txRow>:not(.fxL):not(.txBox){grid-column:1/-1}
+</style>
+<script>/*__TB_MULTILINE__*/(function(){var t=document.getElementById('txt');if(!t)return;
+function fit(){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
+function cap(){var v=t.value.replace(/\r/g,'');var l=v.split('\n');if(l.length>3){var p=t.selectionStart;t.value=l.slice(0,2).join('\n')+'\n'+l.slice(2).join('');try{t.setSelectionRange(p,p)}catch(e){}}}
+document.addEventListener('input',function(e){if(e.target===t){cap();fit()}},true);
+t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&t.value.split('\n').length>=3)e.preventDefault()});
+fit();setTimeout(fit,300);addEventListener('resize',fit);
+})();</script>
 </body>
 </html>
