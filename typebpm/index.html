@@ -3279,9 +3279,9 @@ document.addEventListener('input',function(e){if(e.target===t){cap();fit()}},tru
 t.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing&&t.value.split('\n').length>=3)e.preventDefault()});
 var X=window.__TBX;function SS(){return X&&X.S}
 var ic=function(k){var y=[5,10,15,20],w=k==='c'?[14,10,14,8]:[14,9,14,10];return '<svg viewBox="0 0 24 24" aria-hidden="true">'+y.map(function(yy,i){var x0=k==='l'?4:k==='r'?20-w[i]:12-w[i]/2;return '<rect x="'+x0+'" y="'+(yy-1)+'" width="'+w[i]+'" height="2" rx="1" fill="currentColor"/>'}).join('')+'</svg>'};
-var al=document.createElement('div');al.className='fxRow txAl';al.hidden=true;al.innerHTML='<span class="fxL">揃え</span><div class="txSeg" role="group" aria-label="行の揃え"><button type="button" data-al="l">'+ic('l')+'左</button><button type="button" data-al="c">'+ic('c')+'中央</button><button type="button" data-al="r">'+ic('r')+'右</button></div>';
+var al=document.createElement('div');al.className='fxRow txAl';al.innerHTML='<span class="fxL">揃え</span><div class="txSeg" role="group" aria-label="行の揃え"><button type="button" data-al="l">'+ic('l')+'左</button><button type="button" data-al="c">'+ic('c')+'中央</button><button type="button" data-al="r">'+ic('r')+'右</button></div>';
 function place(){var row=t.closest('.txRow');if(!row)return;var bx=row.querySelector('.txBox');if(bx&&bx.nextSibling!==al)row.insertBefore(al,bx.nextSibling)}
-function upd(){place();var s=SS();var a=(s&&s.align)||'c';al.hidden=t.value.replace(/\n+$/,'').indexOf('\n')<0;al.querySelectorAll('[data-al]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.al===a)})}
+function upd(){place();var s=SS();var a=(s&&s.align)||'c';al.hidden=false;al.querySelectorAll('[data-al]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.al===a)})}
 al.addEventListener('click',function(e){var b=e.target.closest('[data-al]');if(!b)return;var s=SS();if(!s)return;s.align=b.dataset.al;t.dispatchEvent(new Event('input',{bubbles:true}));upd();try{window.gtag&&gtag('event','tb_align',{al:s.align})}catch(e){}});
 t.addEventListener('input',function(){setTimeout(upd,0)});
 fit();setTimeout(function(){fit();upd()},300);addEventListener('resize',fit);
