@@ -3127,6 +3127,11 @@ var css=document.createElement('style');css.textContent=
 '@media(pointer:coarse){.icBox b{width:26px;height:26px;right:-13px;bottom:-13px}}'+
 '.icGx,.icGy{position:absolute;z-index:2;background:#ff4fa0;pointer-events:none;display:none}.icGx{top:0;bottom:0;width:1px;left:50%}.icGy{left:0;right:0;height:1px;top:50%}'+
 '.icStage.hasImg{cursor:move}.icCrop{display:flex;align-items:center;gap:10px}.icCrop[hidden]{display:none}.icCrop label{font-size:12.5px;font-weight:800;color:var(--k-ink,#262d3b);white-space:nowrap}.icCrop input{flex:1;min-width:80px;accent-color:#3291ff}.icCrop output{font-size:12px;font-variant-numeric:tabular-nums;color:var(--k-mute,#6a7183);width:40px;text-align:right}'+
+'.icStage canvas{pointer-events:none;z-index:2}.icStage .icEmpty{z-index:2}'+
+'.icFg{position:absolute;z-index:1;cursor:grab;touch-action:none;outline:1.5px solid transparent;outline-offset:2px;border-radius:2px}.icFg:hover,.icFg.on{outline-color:rgba(255,255,255,.9)}.icFg.on{cursor:grabbing}.icFg[hidden]{display:none}'+
+'.icFg img{display:block;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}'+
+'.icFg b{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:nwse-resize;touch-action:none;opacity:0;transition:opacity .15s}.icFg:hover b,.icFg.on b{opacity:1}'+
+'@media(pointer:coarse){.icFg b{opacity:1;width:26px;height:26px;right:-13px;bottom:-13px}}'+
 '.icHint{display:flex;align-items:center;gap:8px}.icHint p{margin:0;flex:1;font-size:12px;color:var(--k-mute,#6a7183)}'+
 '#xDlg.icMode .mbox{width:min(700px,100%)}#xDlg.icMode .fmts{grid-template-columns:repeat(2,minmax(0,1fr))!important}'+
 '.icHide{display:none!important}';
@@ -3138,20 +3143,21 @@ var ob=document.createElement('button');ob.type='button';ob.className='go big ic
 (function place(n){var xo=$('xOpen'),w=xo&&xo.closest('.goWrap'),u=document.querySelector('.tbUrl');if((!w||!u)&&n<15)return setTimeout(function(){place(n+1)},200);var a=w||xo;a.parentNode.insertBefore(ow,a.nextSibling);try{window.LiquidGlass&&LiquidGlass.layer(ob,{material:'clear',tint:.18})}catch(e){}})(0);
 // 画像モードの中身
 var box=document.createElement('div');box.id='icBox';box.hidden=true;box.innerHTML=
- '<div class="icH"><span class="icN">1</span>画像を選ぶ</div>'+
+ '<div class="icH"><span class="icN">1</span>背景の画像を選ぶ</div>'+
  '<div class="icImg"><img id="icThumb" alt=""><span id="icName">まだ選んでいません（下のプレビューにドロップしてもOK）</span><button type="button" class="icP pri" id="icPick">画像を選ぶ</button></div>'+
  '<input type="file" id="icFile" accept="image/*" hidden><p class="hint" style="margin:-4px 0 0">画像は書き出すサイズに合わせて、はみ出す分を切り取ります（中央合わせ）。画像はブラウザの中だけで使い、送信しません。</p>'+
- '<div class="icH"><span class="icN">2</span>サイズ</div>'+
+ '<div class="icH"><span class="icN">2</span>立ち絵・ロゴを重ねる<small style="font-weight:700;color:var(--k-mute,#6a7183);font-size:12px">（なくてもOK）</small></div>'+'<div class="icImg"><img id="icFgThumb" alt="" style="object-fit:contain"><span id="icFgName">背景を抜いたPNG（立ち絵・ロゴなど）を、文字の下・背景の上に重ねます</span><button type="button" class="icP" id="icFgDel" hidden>外す</button><button type="button" class="icP pri" id="icFgPick">画像を選ぶ</button></div>'+'<input type="file" id="icFgFile" accept="image/png,image/webp,image/gif,image/*" hidden>'+'<div class="icH"><span class="icN">3</span>サイズ</div>'+
  '<div class="icRow" id="icSz"><button type="button" class="icP" data-a="h">'+IC.h+'横 16:9</button><button type="button" class="icP" data-a="v">'+IC.v+'縦 9:16</button><button type="button" class="icP" data-a="s">'+IC.s+'正方形</button></div>'+
- '<div class="icH"><span class="icN">3</span>文字の位置と大きさ</div>'+
- '<div class="icStageW"><div class="icStage" id="icStage"><canvas id="icCv"></canvas><div class="icEmpty" id="icEmpty">ここに画像をドロップ</div><div class="icBox" id="icTx" aria-label="文字（ドラッグで移動）"><b aria-label="大きさ"></b></div><i class="icGx"></i><i class="icGy"></i></div></div>'+
- '<div class="icHint"><p>文字はドラッグで動かせます。右下の丸で大きさを変えられます。</p><button type="button" class="icP" id="icReset" hidden>文字を戻す</button></div>'+'<div class="icCrop" id="icCrop" hidden><label for="icZoom">画像の拡大</label><input type="range" id="icZoom" min="100" max="400" step="1" value="100"><output id="icZoomV">100%</output><button type="button" class="icP" id="icImgReset" hidden>画像を戻す</button></div>'+'<p class="hint" id="icCropHint" style="margin:-6px 0 0" hidden>文字の外をドラッグすると、画像の見える位置を動かせます（トリミング）。</p>'+
- '<div class="icH"><span class="icN">4</span>形式と長さ</div>';
+ '<div class="icH"><span class="icN">4</span>文字・立ち絵の位置と大きさ</div>'+
+ '<div class="icStageW"><div class="icStage" id="icStage"><div class="icFg" id="icFg" hidden aria-label="立ち絵（ドラッグで移動）"><img id="icFgImg" alt=""><b aria-label="大きさ"></b></div><canvas id="icCv"></canvas><div class="icEmpty" id="icEmpty">ここに画像をドロップ</div><div class="icBox" id="icTx" aria-label="文字（ドラッグで移動）"><b aria-label="大きさ"></b></div><i class="icGx"></i><i class="icGy"></i></div></div>'+
+ '<div class="icHint"><p>文字と立ち絵はドラッグで動かせます。右下の丸で大きさを変えられます。</p><button type="button" class="icP" id="icReset" hidden>文字を戻す</button></div>'+'<div class="icCrop" id="icCrop" hidden><label for="icZoom">画像の拡大</label><input type="range" id="icZoom" min="100" max="400" step="1" value="100"><output id="icZoomV">100%</output><button type="button" class="icP" id="icImgReset" hidden>画像を戻す</button></div>'+'<p class="hint" id="icCropHint" style="margin:-6px 0 0" hidden>文字の外をドラッグすると、画像の見える位置を動かせます（トリミング）。</p>'+
+ '<div class="icH"><span class="icN">5</span>形式と長さ</div>';
 mbox.insertBefore(box,mbox.querySelector('.mhead').nextSibling);
 var title=$('xTitle'),title0=title.textContent;
 var stg=$('icStage'),cv=$('icCv'),tx=$('icTx'),gx=stg.querySelector('.icGx'),gy=stg.querySelector('.icGy');
 // 状態
-var IM=false,BG=null,PL={a:'h',dx:0,dy:0,s:1},IP={z:1,ox:0,oy:0};
+var IM=false,BG=null,PL={a:'h',dx:0,dy:0,s:1},IP={z:1,ox:0,oy:0},FG=null,FP={x:.74,y:.55,h:.9};
+function fgRect(W,H){var h=FP.h*H,w=h*FG.img.naturalWidth/FG.img.naturalHeight;return [FP.x*W-w/2,FP.y*H-h/2,w,h]}
 function imRect(W,H){var iw=BG.img.naturalWidth,ih=BG.img.naturalHeight,k=Math.max(W/iw,H/ih)*IP.z,dw=iw*k,dh=ih*k;return [(W-dw)/2+IP.ox*(dw-W)/2,(H-dh)/2+IP.oy*(dh-H)/2,dw,dh]}
 try{var o=JSON.parse(localStorage.getItem('tbImgPlace')||'{}');if(/^[hvs]$/.test(o.a))PL.a=o.a;['dx','dy','s'].forEach(function(k){if(isFinite(o[k]))PL[k]=+o[k]})}catch(e){}
 function saveP(){try{localStorage.setItem('tbImgPlace',JSON.stringify(PL))}catch(e){}}
@@ -3170,6 +3176,7 @@ function comp(W,H,_r,C,pv){var g=geo(W/H),s=PL.s,bw=Math.max(2,Math.round(W*s)),
  if(!C){C=document.createElement('canvas')}C.width=W;C.height=H;var x=C.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';var im=BG&&BG.img;
  return {c:C,draw:function(sec){base.draw(sec);x.clearRect(0,0,W,H);
   if(pv){}else if(im){var R=imRect(W,H);x.drawImage(im,R[0],R[1],R[2],R[3])}else{x.fillStyle='#000';x.fillRect(0,0,W,H)}
+  if(!pv&&FG){var Q=fgRect(W,H);x.drawImage(FG.img,Q[0],Q[1],Q[2],Q[3])}
   x.drawImage(base.c,ox,oy,bw,bh)}}}
 window.__TB_RENDER=function(W,H,_r){if(!IM)return _r(W,H);return comp(W,H,_r)};
 // プレビュー
@@ -3178,7 +3185,7 @@ function sizeStage(){var w=Math.min(box.clientWidth||600,640),ar=AR[PL.a],h=Math
 function apply(){if(!IM)return;var sz=sizeStage(),g=geo(AR[PL.a]);clamp(g);var s=PL.s,cx=g.px+PL.dx,cy=g.py+PL.dy,pad=.012;
  tx.style.left=((cx-g.hw*s-pad)*100)+'%';tx.style.width=((g.hw*s+pad)*200)+'%';tx.style.top=((cy-g.hh*s-pad*AR[PL.a])*100)+'%';tx.style.height=((g.hh*s+pad*AR[PL.a])*200)+'%';
  var d=Math.min(2,devicePixelRatio||1);try{pr=comp(Math.round(sz.w*d),Math.round(sz.h*d),function(W,H){return X.renderer0(W,H)},cv,1)}catch(e){pr=null}bgCss();
- $('icReset').hidden=!placedNow();$('icEmpty').hidden=!!BG;
+ $('icReset').hidden=!placedNow();fgCss();$('icEmpty').hidden=!!BG;
  $('icSz').querySelectorAll('[data-a]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===PL.a)})}
 X.renderer0=function(W,H){var k=IM;IM=false;try{return X.renderer(W,H)}finally{IM=k}};
 function loop(now){raf=0;if(!IM)return;if(pr){var T=window.__TB;var sec=((now-(T&&T.t0!=null?T.t0:0))/1000);try{pr.draw(sec)}catch(e){}}raf=requestAnimationFrame(loop)}
@@ -3189,9 +3196,19 @@ function bgCss(){stg.classList.toggle('hasImg',!!BG);$('icCrop').hidden=$('icCro
 $('icZoom').addEventListener('input',function(){IP.z=Math.max(1,Math.min(4,this.value/100));bgCss()});
 $('icImgReset').addEventListener('click',function(){IP={z:1,ox:0,oy:0};bgCss()});
 stg.addEventListener('wheel',function(e){if(!BG||!IM)return;e.preventDefault();IP.z=Math.max(1,Math.min(4,IP.z*(e.deltaY<0?1.08:1/1.08)));bgCss()},{passive:false});
-var pan=null;stg.addEventListener('pointerdown',function(e){if(!BG||tx.contains(e.target))return;e.preventDefault();stg.setPointerCapture(e.pointerId);pan={x:e.clientX,y:e.clientY,ox:IP.ox,oy:IP.oy}});
+var pan=null;stg.addEventListener('pointerdown',function(e){if(!BG||tx.contains(e.target)||fgw.contains(e.target))return;e.preventDefault();stg.setPointerCapture(e.pointerId);pan={x:e.clientX,y:e.clientY,ox:IP.ox,oy:IP.oy}});
 stg.addEventListener('pointermove',function(e){if(!pan)return;var w=stg.clientWidth,h=stg.clientHeight,R=imRect(w,h),ex=R[2]-w,ey=R[3]-h;IP.ox=ex>.5?Math.max(-1,Math.min(1,pan.ox+2*(e.clientX-pan.x)/ex)):0;IP.oy=ey>.5?Math.max(-1,Math.min(1,pan.oy+2*(e.clientY-pan.y)/ey)):0;bgCss()});
 function panEnd(){pan=null}stg.addEventListener('pointerup',panEnd);stg.addEventListener('pointercancel',panEnd);
+var fgw=$('icFg');
+function fgCss(){fgw.hidden=!FG;if(!FG)return;var w=stg.clientWidth,h=stg.clientHeight,Q=fgRect(w,h);fgw.style.left=Q[0]+'px';fgw.style.top=Q[1]+'px';fgw.style.width=Q[2]+'px';fgw.style.height=Q[3]+'px'}
+var fd=null;fgw.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();fgw.setPointerCapture(e.pointerId);fgw.classList.add('on');var r=stg.getBoundingClientRect();
+ if(e.target.tagName==='B'){var cx=FP.x*r.width+r.left,cy=FP.y*r.height+r.top;fd={m:'s',cx:cx,cy:cy,d0:Math.hypot(e.clientX-cx,e.clientY-cy)||1,h0:FP.h}}else fd={m:'m',x:e.clientX,y:e.clientY,fx:FP.x,fy:FP.y,r:r}});
+fgw.addEventListener('pointermove',function(e){if(!fd)return;if(fd.m==='m'){FP.x=Math.max(0,Math.min(1,fd.fx+(e.clientX-fd.x)/fd.r.width));FP.y=Math.max(0,Math.min(1,fd.fy+(e.clientY-fd.y)/fd.r.height))}else{FP.h=Math.max(.1,Math.min(3,fd.h0*Math.hypot(e.clientX-fd.cx,e.clientY-fd.cy)/fd.d0))}fgCss()});
+function fgEnd(){if(!fd)return;fd=null;fgw.classList.remove('on')}fgw.addEventListener('pointerup',fgEnd);fgw.addEventListener('pointercancel',fgEnd);
+function useFg(f){if(!f||f.type.indexOf('image/')!==0)return;var url=URL.createObjectURL(f),im=new Image();im.onload=function(){if(FG)URL.revokeObjectURL(FG.url);FG={img:im,url:url,name:f.name};FP={x:.74,y:.55,h:.9};$('icFgImg').src=url;$('icFgThumb').src=url;$('icFgName').textContent=f.name;$('icFgPick').textContent='画像を変える';$('icFgDel').hidden=false;fgCss();try{window.gtag&&gtag('event','tb_fg_image',{w:im.naturalWidth,h:im.naturalHeight})}catch(e){}};im.src=url}
+$('icFgPick').addEventListener('click',function(){$('icFgFile').value='';$('icFgFile').click()});
+$('icFgFile').addEventListener('change',function(){useFg(this.files&&this.files[0])});
+$('icFgDel').addEventListener('click',function(){if(FG)URL.revokeObjectURL(FG.url);FG=null;$('icFgThumb').removeAttribute('src');$('icFgName').textContent='背景を抜いたPNG（立ち絵・ロゴなど）を、文字の下・背景の上に重ねます';$('icFgPick').textContent='画像を選ぶ';$('icFgDel').hidden=true;fgCss()});
 function setA(a){PL.a=a;if(res.value!==RES[a]){res.value=RES[a];res.dispatchEvent(new Event('change',{bubbles:true}))}try{X.qInfo()}catch(e){}apply();saveP()}
 $('icSz').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)setA(b.dataset.a)});
 // 画像
@@ -3256,7 +3273,7 @@ async function exportMp4(){if(X.busy)return;var msg=$('xMsg');
   msg.textContent='保存の確認中…';X.busy=false;
   var v=$('xPrev');v.hidden=false;v.src=URL.createObjectURL(blob);v.play().catch(function(){});
   if(await X.save_(blob,X.fname()+'.mp4'))msg.textContent='MP4を保存しました（'+W+'×'+H+'・'+fps+'fps）。';
-  try{window.gtag&&gtag('event','tb_export_mp4',{bg:'image',w:W,h:H,s:Math.round(PL.s*100),z:Math.round(IP.z*100)})}catch(e){}
+  try{window.gtag&&gtag('event','tb_export_mp4',{bg:'image',w:W,h:H,s:Math.round(PL.s*100),z:Math.round(IP.z*100),fg:FG?1:0})}catch(e){}
  }catch(e){msg.textContent='書き出しに失敗しました: '+e.message}X.busy=false}
 $('xGo').addEventListener('click',function(e){if(!IM)return;
  if(!BG){e.stopImmediatePropagation();$('xMsg').textContent='先に「1 画像を選ぶ」で画像を選んでください。';return}
