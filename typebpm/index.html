@@ -3134,7 +3134,7 @@ var css=document.createElement('style');css.textContent=
 '@media(pointer:coarse){.icFg b{opacity:1;width:26px;height:26px;right:-13px;bottom:-13px}}'+
 '.icHint{display:flex;align-items:center;gap:8px}.icHint p{margin:0;flex:1;font-size:12px;color:var(--k-mute,#6a7183)}'+
 '#xDlg.icMode .mbox{width:min(700px,100%)}#xDlg.icMode .fmts{grid-template-columns:repeat(2,minmax(0,1fr))!important}'+
-'.icHide{display:none!important}';
+'.icHide{display:none!important}'+'#icTop{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;user-select:none}#icTop[hidden]{display:none}';
 document.head.appendChild(css);
 var IC={img:'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>',
  h:'<svg viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',v:'<svg viewBox="0 0 16 16"><rect x="4" y="1.5" width="8" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',s:'<svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'};
@@ -3149,13 +3149,14 @@ var box=document.createElement('div');box.id='icBox';box.hidden=true;box.innerHT
  '<div class="icH"><span class="icN">2</span>立ち絵・ロゴを重ねる<small style="font-weight:700;color:var(--k-mute,#6a7183);font-size:12px">（なくてもOK）</small></div>'+'<div class="icImg"><img id="icFgThumb" alt="" style="object-fit:contain"><span id="icFgName">背景を抜いたPNG（立ち絵・ロゴなど）を、文字の下・背景の上に重ねます</span><button type="button" class="icP" id="icFgDel" hidden>外す</button><button type="button" class="icP pri" id="icFgPick">画像を選ぶ</button></div>'+'<input type="file" id="icFgFile" accept="image/png,image/webp,image/gif,image/*" hidden>'+'<div class="icH"><span class="icN">3</span>サイズ</div>'+
  '<div class="icRow" id="icSz"><button type="button" class="icP" data-a="h">'+IC.h+'横 16:9</button><button type="button" class="icP" data-a="v">'+IC.v+'縦 9:16</button><button type="button" class="icP" data-a="s">'+IC.s+'正方形</button></div>'+
  '<div class="icH"><span class="icN">4</span>文字・立ち絵の位置と大きさ</div>'+
- '<div class="icStageW"><div class="icStage" id="icStage"><div class="icFg" id="icFg" hidden aria-label="立ち絵（ドラッグで移動）"><img id="icFgImg" alt=""><b aria-label="大きさ"></b></div><canvas id="icCv"></canvas><div class="icEmpty" id="icEmpty">ここに画像をドロップ</div><div class="icBox" id="icTx" aria-label="文字（ドラッグで移動）"><b aria-label="大きさ"></b></div><i class="icGx"></i><i class="icGy"></i></div></div>'+
+ '<div class="icStageW"><div class="icStage" id="icStage"><div class="icFg" id="icFg" hidden aria-label="立ち絵（ドラッグで移動）"><img id="icFgImg" alt=""><b aria-label="大きさ"></b></div><img id="icTop" alt="" hidden><canvas id="icCv"></canvas><div class="icEmpty" id="icEmpty">ここに画像をドロップ</div><div class="icBox" id="icTx" aria-label="文字（ドラッグで移動）"><b aria-label="大きさ"></b></div><i class="icGx"></i><i class="icGy"></i></div></div>'+
  '<div class="icHint"><p>文字と立ち絵はドラッグで動かせます。右下の丸で大きさを変えられます。</p><button type="button" class="icP" id="icReset" hidden>文字を戻す</button></div>'+'<div class="icCrop" id="icCrop" hidden><label for="icZoom">画像の拡大</label><input type="range" id="icZoom" min="100" max="400" step="1" value="100"><output id="icZoomV">100%</output><button type="button" class="icP" id="icImgReset" hidden>画像を戻す</button></div>'+'<p class="hint" id="icCropHint" style="margin:-6px 0 0" hidden>文字の外をドラッグすると、画像の見える位置を動かせます（トリミング）。</p>'+
  '<div class="icH"><span class="icN">5</span>形式と長さ</div>';
 mbox.insertBefore(box,mbox.querySelector('.mhead').nextSibling);
 var title=$('xTitle'),title0=title.textContent;
 var stg=$('icStage'),cv=$('icCv'),tx=$('icTx'),gx=stg.querySelector('.icGx'),gy=stg.querySelector('.icGy');
 // 状態
+/*__TB_DECO__*/var TOP=null,DECO={ol:null,sh:null};
 var IM=false,BG=null,PL={a:'h',dx:0,dy:0,s:1},IP={z:1,ox:0,oy:0},FG=null,FP={x:.74,y:.55,h:.9};
 function fgRect(W,H){var h=FP.h*H,w=h*FG.img.naturalWidth/FG.img.naturalHeight;return [FP.x*W-w/2,FP.y*H-h/2,w,h]}
 function imRect(W,H){var iw=BG.img.naturalWidth,ih=BG.img.naturalHeight,k=Math.max(W/iw,H/ih)*IP.z,dw=iw*k,dh=ih*k;return [(W-dw)/2+IP.ox*(dw-W)/2,(H-dh)/2+IP.oy*(dh-H)/2,dw,dh]}
@@ -3177,7 +3178,18 @@ function comp(W,H,_r,C,pv){var g=geo(W/H),s=PL.s,bw=Math.max(2,Math.round(W*s)),
  return {c:C,draw:function(sec){base.draw(sec);x.clearRect(0,0,W,H);
   if(pv){}else if(im){var R=imRect(W,H);x.drawImage(im,R[0],R[1],R[2],R[3])}else{x.fillStyle='#000';x.fillRect(0,0,W,H)}
   if(!pv&&FG){var Q=fgRect(W,H);x.drawImage(FG.img,Q[0],Q[1],Q[2],Q[3])}
-  x.drawImage(base.c,ox,oy,bw,bh)}}}
+  if(!pv&&TOP)x.drawImage(TOP.img,0,0,W,H);
+  drawText(x,base.c,ox,oy,bw,bh,W,H)}}}
+var OC=null;
+function drawText(x,c,ox,oy,bw,bh,W,H){var ol=DECO.ol,sh=DECO.sh,k=Math.min(W,H)/1080;
+ if(!ol&&!sh){x.drawImage(c,ox,oy,bw,bh);return}
+ var src=c,sx=ox,sy=oy;
+ if(ol){if(!OC)OC=document.createElement('canvas');if(OC.width!==W||OC.height!==H){OC.width=W;OC.height=H}var o=OC.getContext('2d');o.clearRect(0,0,W,H);
+  var lw=ol.w*k*Math.sqrt(PL.s),n=lw>6?24:16;[1,.5].forEach(function(f){if(f<1&&lw<4)return;for(var i=0;i<n;i++){var a=i*2*Math.PI/n;o.drawImage(c,ox+Math.cos(a)*lw*f,oy+Math.sin(a)*lw*f,bw,bh)}});
+  o.globalCompositeOperation='source-in';o.fillStyle=ol.c;o.fillRect(0,0,W,H);o.globalCompositeOperation='source-over';o.drawImage(c,ox,oy,bw,bh);src=OC}
+ if(sh){x.save();x.shadowColor=sh.c;x.shadowOffsetX=sh.x*k;x.shadowOffsetY=sh.y*k;x.shadowBlur=sh.b*k}
+ if(src===OC)x.drawImage(OC,0,0);else x.drawImage(c,ox,oy,bw,bh);
+ if(sh)x.restore()}
 window.__TB_RENDER=function(W,H,_r){if(!IM)return _r(W,H);return comp(W,H,_r)};
 // プレビュー
 var pr=null,raf=0;
@@ -3209,6 +3221,9 @@ function useFg(f){if(!f||f.type.indexOf('image/')!==0)return;var url=URL.createO
 $('icFgPick').addEventListener('click',function(){$('icFgFile').value='';$('icFgFile').click()});
 $('icFgFile').addEventListener('change',function(){useFg(this.files&&this.files[0])});
 $('icFgDel').addEventListener('click',function(){if(FG)URL.revokeObjectURL(FG.url);FG=null;$('icFgThumb').removeAttribute('src');$('icFgName').textContent='背景を抜いたPNG（立ち絵・ロゴなど）を、文字の下・背景の上に重ねます';$('icFgPick').textContent='画像を選ぶ';$('icFgDel').hidden=true;fgCss()});
+function setTop(url){if(!url){TOP=null;$('icTop').hidden=true;$('icTop').removeAttribute('src');return Promise.resolve()}return new Promise(function(ok){var im=new Image();im.onload=function(){TOP={img:im,url:url};var t=$('icTop');t.src=url;t.hidden=false;ok()};im.onerror=function(){ok()};im.src=url})}
+function setBgUrl(url,name){return new Promise(function(ok){var im=new Image();im.onload=function(){BG={img:im,url:url,name:name||''};IP={z:1,ox:0,oy:0};$('icThumb').src=url;$('icName').textContent=name||'';$('icPick').textContent='画像を変える';apply();ok()};im.onerror=function(){ok()};im.src=url})}
+window.__TBIMG={setFP:function(o){for(var k in o)FP[k]=o[k];fgCss()},setTop:setTop,setBgUrl:setBgUrl,setDeco:function(o){DECO={ol:o&&o.ol||null,sh:o&&o.sh||null};apply()},setPL:function(o){for(var k in o)PL[k]=o[k];apply();saveP()},setA:function(a){setA(a)}};
 function setA(a){PL.a=a;if(res.value!==RES[a]){res.value=RES[a];res.dispatchEvent(new Event('change',{bubbles:true}))}try{X.qInfo()}catch(e){}apply();saveP()}
 $('icSz').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)setA(b.dataset.a)});
 // 画像
