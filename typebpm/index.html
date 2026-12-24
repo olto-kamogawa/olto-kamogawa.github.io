@@ -2,7 +2,8 @@
 <html lang="ja">
 <head>
 <script>/*__TB_PRESET__*/(function(){try{var q=new URLSearchParams(location.search);var LV=q.get('live')==='1';if(LV){document.documentElement.classList.add('tb-live')}if(!LV&&!q.has('t')&&!q.has('m')&&!q.has('f'))return;var O=[101, 1, 2, 4, 8, 23, 24, 25, 9, 10, 11, 15, 16, 18, 19, 22, 63, 89, 47, 96, 29, 30, 31, 33, 34, 41, 53, 51, 54, 55, 35, 36, 37, 38, 39, 52, 73, 76, 78, 80, 99, 20, 81, 67, 83, 84, 88, 90, 95, 42, 43, 49],S={};if(!LV)try{S=JSON.parse(localStorage.getItem('hanemoji')||'{}')}catch(e){}var t=q.get('t');if(t!=null)S.text=t.slice(0,100);var f=q.get('f');if(f&&/^[A-Za-z0-9 ]{2,60}$/.test(f))S.font=f;var n=function(k,a,b){var v=parseFloat(q.get(k));return isFinite(v)&&v>=a&&v<=b?v:null};var w=n('w',100,900);if(w!=null)S.weight=Math.round(w/100)*100;var ls=n('ls',-20,100);S.ls=ls!=null?ls:0;var al=q.get('al');S.align=al==='l'||al==='r'?al:'c';var m=n('m',1,O.length);if(m!=null)S.pat=O[Math.round(m)-1];var b=n('bpm',20,300);if(b!=null)S.bpm=b;var a=n('amp',0,200);S.amp=a!=null?Math.round(a):100;S.ampV=3;var sp=n('sp',0.5,2);S.speed=sp===0.5||sp===2?sp:1;var c=(q.get('c')||'').split(',').filter(function(x){return/^[0-9a-fA-F]{6}$/.test(x)}).map(function(x){return'#'+x.toLowerCase()});if(c.length===1){S.colMode='mono';S.mono=c[0]}else if(c.length>1){S.colMode='custom';S.cols=c.slice(0,5)}if(LV){window.__TB_LIVE=S;return}localStorage.setItem('hanemoji',JSON.stringify(S));window.__TB_FROM_PRESET=q.get('utm_source')||'url';var u=new URL(location.href);['t','f','w','ls','m','bpm','amp','sp','c'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}})();</script>
-<meta charset="utf-8">
+<meta charset="utf-8"><!--TB_PICKUP--><link rel="stylesheet" href="pickup/fonts.css?v=b6fc0a57"><script>window.__TB_PU={"Denki Chip": "でんきチップ"}</script><!--/TB_PICKUP-->
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://oltostudio.jp/typebpm/">
 <meta name="theme-color" content="#fbfbfc">
@@ -1132,7 +1133,7 @@ const PALS={'カラフル':['#ffd60a','#ff2d6f','#4dd2ff','#7dff6a','#ff9f1c','#
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'#ffffff';
 function curCols(){if(S.colMode==='mono')return[hex(S.mono)];if(S.colMode==='custom')return (S.cols||[]).map(hex);return PALS[S.pal]||PALS['カラフル']}
 function syncEng(){try{fontBtnUpd()}catch(e){}ENG.font=S.font;ENG.weight=+S.weight||400;ENG.ls=(+S.ls||0)/100;ENG.mono=false;ENG.cols=curCols();ENG.amp=S.amp/100;ENG.speed=+S.speed;ENG.meter=+S.meter||4}
-function fontBtnUpd(){const n=$('fontName');if(!n)return;{const cs=$('curSmp'),cn=$('curName');if(cs){cs.textContent=[...(S.text||'はねもじ')].slice(0,12).join('');cs.style.fontFamily=`"${S.font}",sans-serif`;cs.style.fontWeight=S.weight||400;cn.textContent=S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント'):S.font}}n.textContent=S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント').replace(/\.[^.]+$/,''):S.font;n.style.fontFamily=`"${S.font}",sans-serif`;$('fontDots').innerHTML=curCols().slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}
+function fontBtnUpd(){const n=$('fontName');if(!n)return;{const cs=$('curSmp'),cn=$('curName');if(cs){cs.textContent=[...(S.text||'はねもじ')].slice(0,12).join('');cs.style.fontFamily=`"${S.font}",sans-serif`;cs.style.fontWeight=S.weight||400;cn.textContent=S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント'):(window.__TB_PU&&__TB_PU[S.font]||S.font)}}n.textContent=S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント').replace(/\.[^.]+$/,''):(window.__TB_PU&&__TB_PU[S.font]||S.font);n.style.fontFamily=`"${S.font}",sans-serif`;$('fontDots').innerHTML=curCols().slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}
 function build(){syncEng();ST_T.text=S.text;ST_T.k=S.pat-1;layout(ST_T);if(typeof relayoutThumbs==='function')relayoutThumbs()}
 function paint(){syncEng()}
 function fit(){layout(ST_T)}
@@ -1265,7 +1266,7 @@ const GFW={"AR One Sans":[400,500,600,700],"Abhaya Libre":[400,500,600,700,800],
 function paintWeights(){const ws=wList(S.font);if(!ws.includes(+S.weight))S.weight=ws.reduce((a,w)=>Math.abs(w-S.weight)<Math.abs(a-S.weight)?w:a,ws[0]);
   $('weight').innerHTML=ws.map(w=>`<option value="${w}"${w===+S.weight?' selected':''}>${WN[w]||w}（${w}）</option>`).join('');$('weight').disabled=ws.length<2}
 $('weight').addEventListener('change',async e=>{S.weight=+e.target.value;try{await document.fonts.load(`${S.weight} 40px "${S.font}"`,S.text||'あA')}catch(err){}build();save()});
-const gfLoaded=new Set();
+const gfLoaded=new Set(Object.keys(window.__TB_PU||{}));
 async function loadGF(name){
   name=name.trim().replace(/\s+/g,' ');if(!/^[A-Za-z0-9 ]{2,60}$/.test(name))throw new Error('フォント名は英字で入れてください（例: Zen Kaku Gothic Antique）');
   if(!gfLoaded.has(name)){
@@ -1567,7 +1568,7 @@ requestAnimationFrame(frame);
   document.head.appendChild(st);
   const re=()=>layout(ST_T);addEventListener('resize',re);re();
   if(document.fonts)document.fonts.load(`${S.weight||400} 40px "${S.font}"`,S.text||'A').then(re,re);
-  setTimeout(()=>{try{window.gtag&&gtag('event','tb_live',{text:String(S.text).slice(0,100),motion:String(S.pat),font:S.font,bpm:S.bpm})}catch(e){}},3000);
+  if(!/[?&]pv=1/.test(location.search))setTimeout(()=>{try{window.gtag&&gtag('event','tb_live',{text:String(S.text).slice(0,100),motion:String(S.pat),font:S.font,bpm:S.bpm})}catch(e){}},3000);
 })()}
 
 
@@ -1603,7 +1604,7 @@ const ap=$('audPop');ap.hidden=false;new MutationObserver(()=>{if(ap.hidden)ap.h
 const goTo=(t,sm)=>{if(getComputedStyle(RC).overflowY==='auto')RC.scrollTo({top:t.getBoundingClientRect().top-RC.getBoundingClientRect().top+RC.scrollTop,behavior:sm?'smooth':'auto'});else t.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'})};
 sm.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const t=$(b.dataset.go);goTo(t,true);t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
 const updSum=()=>{try{fontBtnUpd()}catch(e){}$('sm1').textContent=S.text||'（未入力）';const pb=document.querySelector('#pats button[aria-pressed=true]');$('sm2').textContent=pb?String([...pb.parentNode.children].filter(x=>x.tagName==='BUTTON').indexOf(pb)+1).padStart(3,'0'):'';{const en=pb&&(window.MOTION_EN||{})[S.pat];if(en){const q=document.createElement('span');q.className='smEn';q.textContent=en;$('sm2').appendChild(q)}}
- $('sm3').textContent=(S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント'):S.font)+(+S.weight&&+S.weight!==400?` ・${S.weight}`:'')+(+S.ls?` ・間隔${S.ls}%`:'');
+ $('sm3').textContent=(S.font.startsWith('User ')?(userFonts[S.font]||'手持ちのフォント'):(window.__TB_PU&&__TB_PU[S.font]||S.font))+(+S.weight&&+S.weight!==400?` ・${S.weight}`:'')+(+S.ls?` ・間隔${S.ls}%`:'');
  {const e=$('sm3');const cl=S.colMode==='mono'?[S.mono]:S.colMode==='custom'?(S.cols||[]):(PALS[S.pal]||[]);e.insertAdjacentHTML('beforeend','<i class="smSw">'+cl.slice(0,5).map(c=>`<b style="background:${c}"></b>`).join('')+'</i>')}
 if($('sm4'))$('sm4').textContent=S.colMode==='mono'?'単色 '+hex(S.mono).toUpperCase():S.colMode==='custom'?`配色（${(S.cols||[]).length}色）`:(S.pal||'');$('sm5').textContent=`${S.bpm} BPM・${$('meter').value}拍子`+(+S.speed!==1?`・動き${SPD.options[SPD.selectedIndex].text}`:'')};
 setInterval(updSum,400);updSum();
@@ -1642,7 +1643,7 @@ $('fxFont').parentElement.appendChild($('fxFontPop'));$('fxCol').parentElement.a
 const ws=$('weight');ws.classList.remove('vh');fx.querySelector('.fxW').appendChild(ws);
 // google name loader
 fx.querySelector('#fxGf').append($('gfName').parentElement,$('gfMsg'));$('gfMsg').textContent='Google Fonts のフォント名を英字で入れてください（例: Zen Kaku Gothic Antique）。';
-const fname=f=>f.startsWith('User ')?(userFonts[f]||'手持ちのフォント'):f;
+const fname=f=>f.startsWith('User ')?(userFonts[f]||'手持ちのフォント'):(window.__TB_PU&&__TB_PU[f]||f);
 // font list
 const loaded={};const ldf=f=>{if(f.startsWith('User ')||loaded[f]||gfLoaded.has(f))return;loaded[f]=1;const t=[...new Set([...f,...('SAMPLE sample さんぷる サンプル')])].join('');const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+'&text='+encodeURIComponent(t)+'&display=swap';document.head.appendChild(l)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ldf(e.target.dataset.f)}),{root:$('fxList'),rootMargin:'80px'});
@@ -1660,7 +1661,7 @@ $('fxQ').addEventListener('input',list);$('fxCat').addEventListener('change',lis
 $('fxList').addEventListener('click',async e=>{const b=e.target.closest('button[data-f]');if(!b)return;const f=b.dataset.f;
  $('fxList').querySelectorAll('[aria-selected]').forEach(x=>x.setAttribute('aria-selected',x===b));
  if(f.startsWith('User ')){S.font=f;paintWeights();build();save()}else await useFont(f,false);upd()});
-fx.querySelector('.fxTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fxCat').value=b.dataset.c;list();$('fxList').scrollTop=0});
+window.__TB_PICK=async f=>{await useFont(f,false);upd()};fx.querySelector('.fxTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fxCat').value=b.dataset.c;list();$('fxList').scrollTop=0});
 $('fontFile').addEventListener('change',()=>setTimeout(()=>{$('fxCat').value='up';list();upd()},800));
 $('fxGfBtn').addEventListener('click',()=>{const g=$('fxGf');g.hidden=!g.hidden;if(!g.hidden)$('gfName').focus()});
 $('gfLoad').addEventListener('click',()=>setTimeout(()=>{list();upd()},1200));
@@ -3063,7 +3064,7 @@ const sg=document.querySelector('.fxSeg');if(sg)LiquidGlass.tabs(sg,'文字の�
 const ft=document.querySelector('.fxTabs');if(ft)LiquidGlass.tabs(ft,'フォントの種類','aria-selected');
 })();
 </script>
-<script src="analytics.js?v=9862e497" data-ga="G-9BHD72N64T" data-log="https://script.google.com/macros/s/AKfycbwTjRusy1opuYLDyPn1QszJfJHE3nbeK_Jf71K4Pkqi-SfQKfUH7UZOFX1-aWxiBFtq/exec"></script>
+<script src="analytics.js?v=24614448" data-ga="G-9BHD72N64T" data-log="https://script.google.com/macros/s/AKfycbwTjRusy1opuYLDyPn1QszJfJHE3nbeK_Jf71K4Pkqi-SfQKfUH7UZOFX1-aWxiBFtq/exec"></script>
 <script>/*__TB_URLUI__*/(function(){if(window.__TB_LIVE)return;
 var O=[101, 1, 2, 4, 8, 23, 24, 25, 9, 10, 11, 15, 16, 18, 19, 22, 63, 89, 47, 96, 29, 30, 31, 33, 34, 41, 53, 51, 54, 55, 35, 36, 37, 38, 39, 52, 73, 76, 78, 80, 99, 20, 81, 67, 83, 84, 88, 90, 95, 42, 43, 49];
 var tries=0;function go(){var xo=document.getElementById('xOpen'),T=window.__TB;tries++;if(!xo||!T||(!xo.closest('.goWrap')&&tries<15)){return setTimeout(go,200)}
@@ -3286,5 +3287,31 @@ al.addEventListener('click',function(e){var b=e.target.closest('[data-al]');if(!
 t.addEventListener('input',function(){setTimeout(upd,0)});
 fit();setTimeout(function(){fit();upd()},300);addEventListener('resize',fit);
 })();</script>
+<!--TB_PICKUP--><script>/*__TB_PICKUP__*/(function(){if(window.__TB_LIVE)return;
+var FONTS=[{"f": "Denki Chip", "n": "でんきチップ"}];
+var css=document.createElement('style');css.textContent=
+'.tbPU{margin:2px 0 8px;padding:12px;border-radius:16px;background:rgba(255,222,40,.32)}'+
+'.tbPU .h{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px;font-size:13px;font-weight:800;color:var(--k-ink,#262d3b)}'+
+'.tbPU .h small{font-weight:600;font-size:12px;color:var(--k-mute,#6a7183)}'+
+'.tbPU .h a{margin-left:auto;font-size:12px;font-weight:700;color:var(--k-ink,#262d3b)}'+
+'.tbPU .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}'+
+'.tbPU .g button{min-height:48px;padding:4px 8px;border:0;border-radius:12px;background:#fff;color:var(--k-ink,#262d3b);font-size:19px;line-height:1.2;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}'+
+'.tbPU .g button[aria-pressed=true]{background:#262d3b;color:#fff}';
+document.head.appendChild(css);
+var n=0;(function add(){var pop=document.getElementById('fxFontPop'),tabs=pop&&pop.querySelector('.fxTabs');
+ if(!tabs||!window.__TB_PICK){if(++n<30)setTimeout(add,200);return}
+ var d=document.createElement('div');d.className='tbPU';
+ d.innerHTML='<p class="h">ピックアップフォント<small>12/28〜1/10</small><a href="pickup/index.html" target="_blank" rel="noopener">紹介を見る</a></p><div class="g"></div>';
+ var g=d.querySelector('.g');
+ FONTS.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.dataset.pf=x.f;b.style.fontFamily='"'+x.f+'",sans-serif';g.appendChild(b)});
+ function mark(){var c=document.getElementById('font');g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(!!c&&c.value===b.dataset.pf))})}
+ g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  window.__TB_PICK(b.dataset.pf).then(function(){mark();var l=document.getElementById('fxList');l&&l.querySelectorAll('[aria-selected=true]').forEach(function(x){x.setAttribute('aria-selected','false')})});
+  try{window.gtag&&gtag('event','tb_pickup',{font:b.dataset.pf})}catch(e){}});
+ new MutationObserver(function(){if(!pop.hidden)mark()}).observe(pop,{attributes:true,attributeFilter:['hidden']});
+ document.getElementById('fxList').addEventListener('click',function(){setTimeout(mark,400)});
+ mark();tabs.parentNode.insertBefore(d,pop.querySelector('.tbFP')||tabs);
+})();})();
+</script><!--/TB_PICKUP-->
 </body>
 </html>

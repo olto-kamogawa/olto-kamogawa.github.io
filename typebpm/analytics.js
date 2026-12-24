@@ -5,6 +5,7 @@
  * ・読み込んだフォントや音声のファイル名・中身は送らない
  * ・説明ページ：https://oltostudio.jp/privacy/ */
 (function () {
+	if (/[?&]pv=1/.test(location.search)) return; // 紹介ページ（pickup/）の動く見本は数えない
 	var me = document.currentScript, id = me && me.dataset.ga;
 	if (!id || !/^G-[A-Z0-9]+$/.test(id)) return;
 	window.dataLayer = window.dataLayer || [];
