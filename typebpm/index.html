@@ -3301,7 +3301,7 @@ document.head.appendChild(css);
 var n=0;(function add(){var pop=document.getElementById('fxFontPop'),tabs=pop&&pop.querySelector('.fxTabs');
  if(!tabs||!window.__TB_PICK){if(++n<30)setTimeout(add,200);return}
  var d=document.createElement('div');d.className='tbPU';
- d.innerHTML='<p class="h">ピックアップフォント<small>12/28〜1/10</small><a href="pickup/index.html" target="_blank" rel="noopener">紹介を見る</a></p><div class="g"></div>';
+ d.innerHTML='<p class="h">ピックアップフォント<small>1/4〜1/17</small><a href="pickup/index.html" target="_blank" rel="noopener">紹介を見る</a></p><div class="g"></div>';
  var g=d.querySelector('.g');
  FONTS.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x.n;b.dataset.pf=x.f;b.style.fontFamily='"'+x.f+'",sans-serif';g.appendChild(b)});
  function mark(){var c=document.getElementById('font');g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(!!c&&c.value===b.dataset.pf))})}
