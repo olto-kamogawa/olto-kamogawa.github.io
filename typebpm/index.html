@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<script>/*__TB_PRESET__*/(function(){try{var q=new URLSearchParams(location.search);var LV=q.get('live')==='1';if(LV){document.documentElement.classList.add('tb-live')}if(!LV&&!q.has('t')&&!q.has('m')&&!q.has('f'))return;var O=[101, 1, 2, 4, 8, 23, 24, 25, 9, 10, 11, 15, 16, 18, 19, 22, 63, 89, 47, 96, 29, 30, 31, 33, 34, 41, 53, 51, 54, 55, 35, 36, 37, 38, 39, 52, 73, 76, 78, 80, 99, 20, 81, 67, 83, 84, 88, 90, 95, 42, 43, 49],S={};if(!LV)try{S=JSON.parse(localStorage.getItem('hanemoji')||'{}')}catch(e){}var t=q.get('t');if(t!=null)S.text=t.slice(0,100);var f=q.get('f');if(f&&/^[A-Za-z0-9 ]{2,60}$/.test(f))S.font=f;var n=function(k,a,b){var v=parseFloat(q.get(k));return isFinite(v)&&v>=a&&v<=b?v:null};var w=n('w',100,900);if(w!=null)S.weight=Math.round(w/100)*100;var ls=n('ls',-20,100);S.ls=ls!=null?ls:0;var al=q.get('al');S.align=al==='l'||al==='r'?al:'c';var m=n('m',1,O.length);if(m!=null)S.pat=O[Math.round(m)-1];var b=n('bpm',20,300);if(b!=null)S.bpm=b;var a=n('amp',0,200);S.amp=a!=null?Math.round(a):100;S.ampV=3;var sp=n('sp',0.5,2);S.speed=sp===0.5||sp===2?sp:1;var c=(q.get('c')||'').split(',').filter(function(x){return/^[0-9a-fA-F]{6}$/.test(x)}).map(function(x){return'#'+x.toLowerCase()});if(c.length===1){S.colMode='mono';S.mono=c[0]}else if(c.length>1){S.colMode='custom';S.cols=c.slice(0,5)}if(LV){window.__TB_LIVE=S;return}localStorage.setItem('hanemoji',JSON.stringify(S));window.__TB_FROM_PRESET=q.get('utm_source')||'url';var u=new URL(location.href);['t','f','w','ls','m','bpm','amp','sp','c'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}})();</script>
+<script>/*__TB_PRESET__*/(function(){try{var q=new URLSearchParams(location.search);var LV=q.get('live')==='1';if(LV){document.documentElement.classList.add('tb-live')}if(!LV&&!q.has('t')&&!q.has('m')&&!q.has('f'))return;var O=[101, 1, 2, 4, 8, 23, 24, 25, 9, 10, 11, 15, 16, 18, 19, 22, 63, 89, 47, 96, 29, 30, 31, 33, 34, 41, 53, 51, 54, 55, 35, 36, 37, 38, 39, 52, 73, 76, 78, 80, 99, 20, 81, 67, 83, 84, 88, 90, 95, 42, 43, 49],S={};if(!LV)try{S=JSON.parse(localStorage.getItem('hanemoji')||'{}')}catch(e){}var t=q.get('t');if(t!=null)S.text=t.slice(0,100);var f=q.get('f');if(f&&/^[A-Za-z0-9 ]{2,60}$/.test(f))S.font=f;var n=function(k,a,b){var v=parseFloat(q.get(k));return isFinite(v)&&v>=a&&v<=b?v:null};var w=n('w',100,900);if(w!=null)S.weight=Math.round(w/100)*100;var ls=n('ls',-20,100);S.ls=ls!=null?ls:0;var al=q.get('al');S.align=al==='l'||al==='r'?al:'c';var m=n('m',1,O.length);if(m!=null)S.pat=O[Math.round(m)-1];var b=n('bpm',20,300);if(b!=null)S.bpm=b;var a=n('amp',0,200);S.amp=a!=null?Math.round(a):100;S.ampV=3;var sp=n('sp',0.5,2);S.speed=sp===0.5||sp===2?sp:1;var mt=n('mt',2,12);S.meter=mt!=null?Math.round(mt):4;var c=(q.get('c')||'').split(',').filter(function(x){return/^[0-9a-fA-F]{6}$/.test(x)}).map(function(x){return'#'+x.toLowerCase()});if(c.length===1){S.colMode='mono';S.mono=c[0]}else if(c.length>1){S.colMode='custom';S.cols=c.slice(0,5)}if(LV){window.__TB_LIVE=S;return}var J=JSON.stringify(S);try{var cur=localStorage.getItem('hanemoji'),pv=JSON.parse(localStorage.getItem('hanemoji_prev')||'null'),same=function(a,b){try{a=JSON.parse(a);b=JSON.parse(b)}catch(e){return false}return Object.keys(b).every(function(k){return JSON.stringify(a[k])===JSON.stringify(b[k])})};if(pv&&cur&&same(cur,pv.r))localStorage.setItem('hanemoji_prev',JSON.stringify({s:pv.s,r:J}));else if(cur&&!same(cur,J))localStorage.setItem('hanemoji_prev',JSON.stringify({s:cur,r:J}));else localStorage.removeItem('hanemoji_prev')}catch(e){}localStorage.setItem('hanemoji',J);window.__TB_FROM_PRESET=q.get('utm_source')||'url';var u=new URL(location.href);['t','f','w','ls','al','m','bpm','amp','sp','mt','c'].forEach(function(k){u.searchParams.delete(k)});history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://oltostudio.jp/typebpm/">
@@ -1438,6 +1438,7 @@ function qInfo(){
 function xParams(){const [W,H]=$('xRes').value.split('x').map(Number),fps=+$('xFps').value,beats=Math.max(1,Math.min(128,+$('xBeats').value||8));return {W,H,fps,frames:Math.round(beats*60/S.bpm*fps)}}
 const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 async function save_(blob,name){
+  window.__TB_LAST={blob,name};
   const dl=await dlP;
   if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){$('xMsg').textContent=e&&e.code==='declined'?'保存をキャンセルしました。':'保存できませんでした（'+(e&&e.code||'error')+'）。';return false}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true}
@@ -3048,7 +3049,7 @@ if(f&&dl&&au){
  let tgt=0,cur=0,raf=0;
  const draw=()=>{xg.style.setProperty('--p',(cur*100).toFixed(2)+'%');xg.dataset.pct=Math.floor(cur*100+1e-6)+'%'};
  let lt=0,done=null;
- const tick=now=>{raf=0;const dt=Math.min(.1,lt?(now-lt)/1000:.016);lt=now;const d=tgt-cur;cur=d<.003?tgt:cur+Math.max(.25*dt,d*(1-Math.exp(-dt*9)));draw();if(cur<tgt)raf=requestAnimationFrame(tick);else{lt=0;if(done&&cur>=1){const f=done;done=null;f()}}};
+ const tick=now=>{raf=0;const dt=Math.min(.1,lt?(now-lt)/1000:.016);lt=now;const d=tgt-cur;cur=d<.003?tgt:Math.min(tgt,cur+Math.max(.25*dt,d*(1-Math.exp(-dt*9))));draw();if(cur<tgt)raf=requestAnimationFrame(tick);else{lt=0;if(done&&cur>=1){const f=done;done=null;f()}}};
  const set=p=>{p=Math.min(1,Math.max(tgt,p));xg.classList.add('xBusy');tgt=p;if(!raf)raf=requestAnimationFrame(tick)};
  const clr=()=>{if(raf)cancelAnimationFrame(raf);raf=0;lt=0;done=null;tgt=cur=0;xg.classList.remove('xBusy');xg.style.setProperty('--p','0%');delete xg.dataset.pct};
  if(xg&&xm)new MutationObserver(()=>{const t=xm.textContent||'';const m=t.match(/(\d+)\/(\d+)/);clearTimeout(tm);
@@ -3068,19 +3069,21 @@ const ft=document.querySelector('.fxTabs');if(ft)LiquidGlass.tabs(ft,'フォン�
 var O=[101, 1, 2, 4, 8, 23, 24, 25, 9, 10, 11, 15, 16, 18, 19, 22, 63, 89, 47, 96, 29, 30, 31, 33, 34, 41, 53, 51, 54, 55, 35, 36, 37, 38, 39, 52, 73, 76, 78, 80, 99, 20, 81, 67, 83, 84, 88, 90, 95, 42, 43, 49];
 var tries=0;function go(){var xo=document.getElementById('xOpen'),T=window.__TB;tries++;if(!xo||!T||(!xo.closest('.goWrap')&&tries<15)){return setTimeout(go,200)}
 var S=T.S,box=document.createElement('div');box.className='tbUrl';
-box.innerHTML='<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>書き出さずに使う</h3>'+'<p class="tbUrlS">URLをコピーするだけ。OBSの［ブラウザ］ソースに貼ると、透過でそのまま動きます（幅1920・高さ1080）。共有URLは、現在の設定をそのまま他の人やSNS上で共有できます。</p>'+'<div class="tbUrlPair"><button type="button" class="tbUrlCp" data-k="live" data-l="OBS用のURLをコピー">OBS用のURLをコピー</button><button type="button" class="tbUrlCp" data-k="share" data-l="共有用のURLをコピー">共有用のURLをコピー</button></div>'+'<p class="tbUrlNote" id="tbUrlNote"></p>';
+box.innerHTML='<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>書き出さずに使う</h3>'+'<p class="tbUrlS">URLをコピーするだけ。OBSの［ブラウザ］ソースに貼ると、透過でそのまま動きます（幅1920・高さ1080）。レシピURLは、現在の設定をそのまま他の人やSNS上で共有できます。</p>'+'<div class="tbUrlPair"><button type="button" class="tbUrlCp" data-k="live" data-l="OBS用のURLをコピー">OBS用のURLをコピー</button><button type="button" class="tbUrlCp" data-k="share" data-l="レシピURLをコピー">レシピURLをコピー</button></div>'+'<p class="tbUrlNote" id="tbUrlNote"></p>';
 (xo.closest('.goWrap')||xo).insertAdjacentElement('afterend',box);
 
-function url(live){var q=new URLSearchParams();q.set('t',S.text||'');q.set('f',S.font||'');q.set('w',S.weight||400);if(+S.ls)q.set('ls',S.ls);if(S.align==='l'||S.align==='r')q.set('al',S.align);
-var i=O.indexOf(+S.pat);if(i>=0)q.set('m',('00'+(i+1)).slice(-3));q.set('bpm',Math.round(S.bpm));if(+S.amp!==100)q.set('amp',S.amp);if(+S.speed!==1)q.set('sp',S.speed);
+function up(){return/^User /.test(S.font||'')}
+function url(live,src){var q=new URLSearchParams();q.set('t',S.text||'');if(live||!up())q.set('f',S.font||'');q.set('w',S.weight||400);if(+S.ls)q.set('ls',S.ls);if(S.align==='l'||S.align==='r')q.set('al',S.align);
+var i=O.indexOf(+S.pat);if(i>=0)q.set('m',('00'+(i+1)).slice(-3));q.set('bpm',Math.round(S.bpm));if(+S.amp!==100)q.set('amp',S.amp);if(+S.speed!==1)q.set('sp',S.speed);if((+S.meter||4)!==4)q.set('mt',S.meter);
 var c=[];try{c=curCols()}catch(e){}c=(c||[]).map(function(x){return String(x).replace('#','').toLowerCase()}).filter(function(x){return/^[0-9a-f]{6}$/.test(x)});if(c.length)q.set('c',c.join(','));
-if(live)q.set('live','1');return location.origin+location.pathname+'?'+q.toString().replace(/%2C/g,',')}
-function fill(){document.getElementById('tbUrlNote').textContent=/^[A-Za-z0-9 ]{2,60}$/.test(S.font||'')?'':'手持ちのフォントはURLに入れられません。OBSのパソコンに同じフォントが入っていれば、その名前で表示されます。'}
+if(live)q.set('live','1');else{q.set('utm_source',src==='x'?'x':'recipe');q.set('utm_medium',src==='x'?'social':'share');q.set('utm_campaign','recipe')}return location.origin+location.pathname+'?'+q.toString().replace(/%2C/g,',')}
+window.__TB_RECIPE=function(src){return url(false,src)};
+function fill(){document.getElementById('tbUrlNote').textContent=!up()&&/^[A-Za-z0-9 ]{2,60}$/.test(S.font||'')?'':'手持ちのフォントはURLに入れられません。OBSのパソコンに同じフォントが入っていれば、その名前で表示されます。'}
 fill();setInterval(fill,1500);
 box.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;fill();var k=b.dataset.k,v=url(k==='live');
 var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=b.dataset.l},1600)};
 (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done,function(){var ta=document.createElement('textarea');ta.value=v;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()});
-try{window.gtag&&gtag('event','tb_url_copy',{kind:k,motion:String(S.pat),font:S.font})}catch(e){}});
+try{window.gtag&&gtag('event','tb_url_copy',{kind:k,motion:String(S.pat),font:up()?'(upload)':S.font})}catch(e){}});
 }
 var st=document.createElement('style');st.textContent='.tbUrl{margin:12px 0 0;padding:14px;border-radius:20px;background:#ececee;color:var(--k-ink,#262d3b)}.tbUrl h3{margin:0;font-size:14px;display:flex;gap:6px;align-items:center}.tbUrl h3 svg{width:18px;height:18px}.tbUrlS{margin:2px 0 10px;color:var(--k-mute,#6a7183);font-size:12px;line-height:1.6}.tbUrlPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tbUrlCp{min-height:40px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:var(--k-ink,#262d3b);padding:0 8px}.tbUrlNote{margin:8px 0 0;color:var(--k-mute,#6a7183);font-size:12px}.tbUrlNote:empty{display:none}';document.head.appendChild(st);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
@@ -3286,5 +3289,104 @@ al.addEventListener('click',function(e){var b=e.target.closest('[data-al]');if(!
 t.addEventListener('input',function(){setTimeout(upd,0)});
 fit();setTimeout(function(){fit();upd()},300);addEventListener('resize',fit);
 })();</script>
+<script>/*__TB_SHARE__*/(function(){if(window.__TB_LIVE)return;
+var $=function(i){return document.getElementById(i)},X=window.__TBX,S=X&&X.S;
+var css=document.createElement('style');css.textContent=
+'.shX{padding:16px;border-radius:20px;background:#ececee;color:var(--k-ink,#262d3b);scroll-margin:12px}.shX[hidden],.shX [hidden]{display:none!important}'+
+'.shX h3{margin:0;font-size:15px;line-height:1.5}.shX p{margin:0;color:var(--k-mute,#6a7183);font-size:12.5px;line-height:1.6}'+
+'.shV{display:flex;flex-direction:column;gap:8px}.shPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+'.mbox .shX button{min-height:44px;border:0!important;border-radius:999px!important;background:#fff!important;color:var(--k-ink,#262d3b)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;padding:6px 12px;display:block;width:100%;text-align:center}'+
+'.mbox .shX button.pri{background:var(--k-ink,#262d3b)!important;color:#fff!important}'+
+'.mbox .shX button:focus-visible,.tbRc button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}'+
+'.shPost{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 10px;padding:14px;border-radius:16px;background:#fff}'+
+'.shAv{width:40px;height:40px;border-radius:50%;background:#d5d8df}.shNm{font-size:14px;font-weight:700;line-height:1.4}.shNm span{margin-left:6px;font-weight:500;color:var(--k-mute,#6a7183)}'+
+'.shTw{position:relative}.shTw textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;margin:0;padding:4px 0;resize:none;background:transparent;color:var(--k-ink,#262d3b);font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;overflow:auto;max-height:176px;overflow-wrap:anywhere;word-break:break-all}'+
+'.shTw i{position:absolute;left:0;font-style:normal;top:4px;font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;color:#6a7183;pointer-events:none}'+
+'.shTw:focus-within{box-shadow:0 2px 0 #3291ff}'+
+'.shX p.shCt{text-align:right;margin:6px 0 8px;font-variant-numeric:tabular-nums}.shX p.shCt.ov{color:#c62828;font-weight:700}'+
+'.shMd{display:flex;justify-content:center;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#8f99ab 0 25%,#9ba5b6 0 50%) 0 0/24px 24px}.shMd>*{display:block;max-width:100%;max-height:300px;width:auto;height:auto}'+
+'#xDlg.shOpen #xPrev{display:none}'+
+'.tbRc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 10px 10px 16px;border-radius:16px;background:#e3edff;color:var(--k-ink,#262d3b);font-size:13.5px;font-weight:700}.tbRc span{flex:1 1 190px}'+
+'.tbRc button{min-height:36px;border:0;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:13px;padding:0 14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.tbRc button.x{width:36px;padding:0;font-size:18px;background:transparent;box-shadow:none}'+
+'@media(max-width:560px){.shPair{grid-template-columns:1fr}.shPost{grid-template-columns:32px minmax(0,1fr)}.shAv{width:32px;height:32px}.shTw textarea{max-height:152px}.shMd>*{max-height:180px}#shGo{order:-1}}';
+document.head.appendChild(css);
+
+// ---- レシピURLから来た人への案内と「前の設定に戻す」（控えは先頭の __TB_PRESET__ が 'hanemoji_prev' に残す） ----
+(function(){
+ var K='hanemoji_prev',from=window.__TB_FROM_PRESET,p=null;
+ function rd(){try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}}
+ function wr(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+ p=rd();
+ // 読み込みで値が整えられたあとの姿を「触っていないレシピ」として控え直す（別のレシピを続けて開いても、本人の設定を失わないため）
+ if(from&&p){var touched=false,snap=function(){if(touched)return;var q=rd();if(q){q.r=localStorage.getItem('hanemoji')||q.r;wr(q)}};
+  ['pointerdown','keydown','input','drop'].forEach(function(t){addEventListener(t,function(){touched=true},{capture:true,once:true})});snap();setTimeout(snap,2000)}
+ var back=p&&p.s&&!p.h;if(!from&&!back)return;
+ var d=document.createElement('div');d.className='tbRc';
+ d.innerHTML='<span>この設定で、文字だけ変えられます</span>'+(back?'<button type="button" class="b">前の設定に戻す</button>':'')+'<button type="button" class="x" aria-label="この案内を閉じる">×</button>';
+ d.querySelector('.x').addEventListener('click',function(){d.remove();var q=rd();if(q){q.h=1;wr(q)}});
+ if(back)d.querySelector('.b').addEventListener('click',function(){var q=rd();if(!q||!q.s)return;try{localStorage.setItem('hanemoji',q.s);localStorage.removeItem(K)}catch(e){return}location.replace(location.pathname)});
+ var n=0;(function put(){var row=document.querySelector('.txRow');if(!row&&++n<30)return setTimeout(put,100);row=row||$('txt');if(row)row.parentNode.insertBefore(d,row)})();
+})();
+
+// ---- 書き出しが終わったあとの共有（文字だけの書き出しのときだけ） ----
+var dlg=$('xDlg'),msg=$('xMsg');if(!dlg||!msg||!X)return;
+var CREDIT='動く文字: TYPE BPM https://oltostudio.jp/typebpm/',NOFONT='手持ちのフォントは含まれません';
+var NOTE={webm:'X に載せるなら、GIFか、画像と合わせたMP4がおすすめです。',png:'連番PNGは、動画に編集してから投稿してください。'};
+var box=document.createElement('section');box.className='shX';box.hidden=true;box.setAttribute('aria-labelledby','shT');
+box.innerHTML='<div class="shV" id="shA"><h3 id="shT">作ったデザインを共有しませんか？</h3><p>レシピURLを開いた人は、同じ動きと色のまま、文字だけ変えて使えます。</p>'+
+ '<button type="button" class="pri" id="shX">X に投稿する</button><div class="shPair"><button type="button" id="shR">レシピURLをコピー</button><button type="button" id="shC">クレジット文をコピー（任意）</button></div>'+
+ '<p class="shF" hidden>'+NOFONT+'</p><p id="shN"></p></div>'+
+ '<div class="shV" id="shB" hidden><div class="shPost"><div class="shAv" aria-hidden="true"></div><div><div class="shNm" aria-hidden="true">あなたの名前<span>@yourname</span></div>'+
+ '<div class="shTw"><textarea id="shTx" rows="4" spellcheck="false" aria-label="投稿文" aria-describedby="shCt"></textarea><i aria-hidden="true">ここに投稿文を書く</i></div><p class="shCt" id="shCt"></p><div class="shMd" id="shM"></div></div></div>'+
+ '<p class="shF" hidden>'+NOFONT+'</p><p id="shN2" role="status"></p><div class="shPair"><button type="button" id="shBk">戻る</button><button type="button" class="pri" id="shGo">X を開く</button></div></div>';
+msg.insertAdjacentElement('afterend',box);
+var A=$('shA'),B=$('shB'),tx=$('shTx'),kind='',work=null,app=null,mUrl='',raf=0;
+function cta(t){try{window.gtag&&gtag('event','cta_click',{cta_place:'export_done',cta_type:t})}catch(e){}}
+function recipe(src){return window.__TB_RECIPE?window.__TB_RECIPE(src):'https://oltostudio.jp/typebpm/'}
+function copy(v){function old(){var a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;left:-9999px';dlg.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(!ok)throw new Error('copy')}
+ return (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(old)}
+function copyBtn(b,v){var l=b.dataset.l||(b.dataset.l=b.textContent);copy(v()).then(function(){b.textContent='コピーしました';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=l},1600);b.focus({preventScroll:true})},function(){})}
+function show(){box.scrollIntoView({block:box.offsetHeight+24>dlg.querySelector('.mbox').clientHeight?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function phone(){var u=navigator.userAgent;return /Android|iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
+function media(on){cancelAnimationFrame(raf);raf=0;$('shM').textContent='';if(mUrl)URL.revokeObjectURL(mUrl);mUrl='';if(!on)return;
+ var e;if(kind==='webm'||kind==='gif'){if(!work)return;mUrl=URL.createObjectURL(work.blob);
+  if(kind==='gif'){e=new Image();e.alt='書き出した作品'}else{e=document.createElement('video');e.muted=e.loop=e.playsInline=e.autoplay=true;e.setAttribute('aria-label','書き出した作品')}
+  e.onload=e.onloadedmetadata=function(){if(!B.hidden)show()};e.src=mUrl}
+ else{var p=X.xParams(),k=Math.min(1,960/Math.max(p.W,p.H)),r=X.renderer(Math.round(p.W*k),Math.round(p.H*k)),t0=performance.now();e=r.c;e.setAttribute('role','img');e.setAttribute('aria-label','書き出した作品');
+  (function f(){r.draw((performance.now()-t0)/1000);raf=requestAnimationFrame(f)})()}
+ $('shM').appendChild(e)}
+function hide(){if(!box.hidden)back();box.hidden=true}
+function open(k){kind=k;work=window.__TB_LAST||null;app=null;
+ if(k==='gif'&&work&&phone()&&navigator.share&&navigator.canShare){try{var f=new File([work.blob],work.name,{type:'image/gif'});if(navigator.canShare({files:[f]}))app=f}catch(e){}}
+ var up=/^User /.test(S.font||'');box.querySelectorAll('.shF').forEach(function(p){p.hidden=!up});
+ note();A.hidden=false;B.hidden=true;box.hidden=false;requestAnimationFrame(function(){show()})}
+function note(){var n=$('shN'),m=$('shN2');n.textContent=NOTE[kind]||(app?'':'動画は自動では付きません。投稿画面で、保存したファイルを添付してください。');n.hidden=!n.textContent;
+ m.textContent=NOTE[kind]||(app?'':'動画は自動では付きません。X が開いたら、保存したファイルを添付してください。');$('shGo').textContent=app?'アプリで共有':'X を開く'}
+// X の数え方: 全角は1字、半角は0.5字、URL は半角23字、絵文字は全角1字。上限は全角140字ぶん
+function weight(t){var w=0;t=t.normalize('NFC').replace(/https?:\/\/[^\s\u3000-\uffff]+/g,function(){w+=23;return ''});
+ var g=window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(t),function(x){return x.segment}):Array.from(t);
+ g.forEach(function(s){if(/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(s)){w+=2;return}Array.from(s).forEach(function(c){var o=c.codePointAt(0);w+=o<=4351||(o>=8192&&o<=8205)||(o>=8208&&o<=8223)||(o>=8242&&o<=8247)?1:2})});return w}
+function paint(){tx.nextSibling.hidden=!/^(\n|$)/.test(tx.value);tx.style.height='auto';tx.style.height=tx.scrollHeight+'px';
+ var n=(280-weight(tx.value))/2,c=$('shCt');c.textContent=n<0?'全角 '+Math.ceil(-n)+' 字オーバー':'残り 全角 '+Math.floor(n)+' 字';c.classList.toggle('ov',n<0)}
+function fwd(){cta('preview_x');tx.value='\n#TYPEBPM\n'+recipe('x');note();A.hidden=true;B.hidden=false;dlg.classList.add('shOpen');media(true);paint();tx.scrollTop=0;tx.setSelectionRange(0,0);
+ if(phone())$('shGo').focus({preventScroll:true});else tx.focus({preventScroll:true});show()}
+function back(){media(false);dlg.classList.remove('shOpen');var o=!B.hidden;B.hidden=true;A.hidden=false;return o}
+$('shX').addEventListener('click',fwd);
+$('shBk').addEventListener('click',function(){back();$('shX').focus({preventScroll:true});show()});
+$('shR').addEventListener('click',function(){cta('copy_recipe');copyBtn(this,function(){return recipe('recipe')})});
+$('shC').addEventListener('click',function(){cta('copy_credit');copyBtn(this,function(){return CREDIT})});
+tx.addEventListener('input',paint);
+// <a> ではなく window.open で開く（GA4 の離脱クリックの自動計測に、投稿文の入ったURLを拾わせない）
+$('shGo').addEventListener('click',function(){
+ if(!app){cta('post_x');window.open('https://x.com/intent/post?text='+encodeURIComponent(tx.value),'_blank','noopener');return}
+ cta('share_app');var t=tx.value.replace(/^\s+/,'');
+ copy(t).then(function(){$('shN2').textContent='投稿文をコピーしました。アプリに文章が入っていないときは、貼り付けてください。'},function(){});
+ navigator.share({files:[app],text:t}).catch(function(e){if(e&&e.name==='AbortError')return;app=null;note()})});
+addEventListener('keydown',function(e){if(e.key!=='Escape'||B.hidden||box.hidden||dlg.hidden)return;e.stopImmediatePropagation();if(e.isComposing)return;back();$('shX').focus({preventScroll:true})},true);
+new MutationObserver(function(){var t=msg.textContent;if(!/保存しました/.test(t)||dlg.classList.contains('icMode')||dlg.hidden)return hide();
+ open(/WebM/.test(t)?'webm':/PNG/.test(t)?'png':'gif')}).observe(msg,{childList:true,characterData:true,subtree:true});
+new MutationObserver(function(){if(dlg.hidden)hide()}).observe(dlg,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
 </body>
 </html>
