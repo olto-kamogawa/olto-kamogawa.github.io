@@ -38,7 +38,7 @@ add(208,'Ink Bloom','インクのにじみ',{loop:12,bloom:.3,pass:[
 
 add(215,'Light Pen','光のペン',{seq:1,bloom:1.1,pass:[
  {fs:FO+`void main(){vec4 t=tx(v);vec3 l=lt(v);float u=uB-l.x;float a=smoothstep(.85,1.05,u)*(.20+.5*exp(-max(0.,u-1.)*3.)+.18*exp(-fr(uB)*4.)*step(1.,u));a*=1.-smoothstep(uL-1.,uL-.6,uB);float k=t.r*a;o=vec4(lc(l.x)*k,k*.7);}`},
- {buf:'seg',add:1,vs:`out vec2 q;out vec4 vc;flat out vec2 ln;void main(){vec2 c=corner();vec2 d=a0.zw-a0.xy;float L=length(d);vec2 n=d/max(L,1e-5);float w=.017;vec2 p=(c.x<0.?a0.xy:a0.zw)+n*c.x*w+vec2(-n.y,n.x)*c.y*w;
+ {buf:'seg',max:1,vs:`out vec2 q;out vec4 vc;flat out vec2 ln;void main(){vec2 c=corner();vec2 d=a0.zw-a0.xy;float L=length(d);vec2 n=d/max(L,1e-5);float w=.017;vec2 p=(c.x<0.?a0.xy:a0.zw)+n*c.x*w+vec2(-n.y,n.x)*c.y*w;
   q=vec2(c.x<0.?-w:L+w,c.y*w);ln=vec2(L,w);float hd=eio((uB-a1.z)/.95),tl0=eio((uB-uL+1.3-a1.x*.0)/1.1);float s=a1.x;float on=step(s,hd)*step(tl0,s+.0001)*step(.001,hd);float g=exp(-(hd-s)*14.)*step(hd,.999)+exp(-(s-tl0)*20.)*step(.001,tl0)*step(tl0,.999);
   gl_Position=on>.5?clip(p):vec4(9.,9.,9.,1.);vc=vec4(mix(lc(a1.z),vec3(1),cl(g)),.75+2.*g);}`,
   fs:`in vec2 q;in vec4 vc;flat in vec2 ln;out vec4 o;void main(){float x=q.x-clamp(q.x,0.,ln.x);float d=length(vec2(x,q.y));float c=smoothstep(.0026,.0012,d);float gl=exp(-d*d*42000.)*.16*vc.a*smoothstep(ln.y,ln.y*.6,d);vec3 k=mix(vc.rgb,vec3(1),.55)*c*.55+vc.rgb*gl;o=vec4(k,max(k.r,max(k.g,k.b)));}`}]});
@@ -350,11 +350,11 @@ function draw(id,T,b,X,O){ // X: 描く先の2Dキャンバス, O:{font,weight,l
     const g=prog(F.en+i,p.vs?VHEAD+p.vs:FSV,HEAD+p.fs);gl.useProgram(g.p);
     [['T',M.tx.T],['C',M.tx.C],['G',gtexG],['X',M.tx.X]].forEach(([k,t],j)=>{gl.activeTexture(gl.TEXTURE0+j);gl.bindTexture(gl.TEXTURE_2D,t);if(g.u['u'+k])gl.uniform1i(g.u['u'+k],j)});
     const U=g.u;U.uB&&gl.uniform1f(U.uB,b);U.uL&&gl.uniform1f(U.uL,L);U.uN&&gl.uniform1f(U.uN,M.n);U.uH&&gl.uniform1f(U.uH,M.h);U.uW&&gl.uniform1f(U.uW,M.gs);U.uR&&gl.uniform2f(U.uR,u*A,u);U.uV&&gl.uniform4fv(U.uV,V);U.uLY&&gl.uniform3f(U.uLY,M.LY[0],M.LY[1],M.nl);U.uBox&&gl.uniform4fv(U.uBox,M.box);U.uPal&&gl.uniform3fv(U.uPal,pa);U.uPn&&gl.uniform1i(U.uPn,Math.min(6,P.length));
-    if(p.add)gl.blendFunc(gl.ONE,gl.ONE);else gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    gl.blendEquation(p.max?gl.MAX:gl.FUNC_ADD);if(p.add)gl.blendFunc(gl.ONE,gl.ONE);else gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     if(!p.vs){gl.bindVertexArray(emptyVao);gl.drawArrays(gl.TRIANGLES,0,3)}
     else{const B=p.buf==='ring'?ringBuf:M.bf[p.buf];gl.bindVertexArray(B.vao);if(p.kind==='pts')gl.drawArrays(gl.POINTS,0,B.n);else gl.drawArraysInstanced(gl.TRIANGLES,0,6,B.n)}
   });
-  gl.disable(gl.BLEND);gl.bindVertexArray(emptyVao);
+  gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.BLEND);gl.bindVertexArray(emptyVao);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,f.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,f.rs);gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
   const am=F.bloom??.3,B=prog('_blur',PSV,BLUR);gl.useProgram(B.p);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(B.u.uS,0);gl.viewport(0,0,f.bw,f.bh);
   const go=(src,dst,x,y,o)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,dst);gl.bindTexture(gl.TEXTURE_2D,src);gl.uniform1f(B.u.uO,o||0);gl.uniform2f(B.u.uD,x*f.sp/f.bw,y*f.sp/f.bh);gl.drawArrays(gl.TRIANGLES,0,3)};
