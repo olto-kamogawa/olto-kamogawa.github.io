@@ -1442,7 +1442,6 @@ function qInfo(){
 function xParams(){const [W,H]=$('xRes').value.split('x').map(Number),fps=+$('xFps').value,beats=Math.max(1,Math.min(128,+$('xBeats').value||8));return {W,H,fps,frames:Math.round(beats*60/S.bpm*fps)}}
 const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
 async function save_(blob,name){
-  window.__TB_LAST={blob,name};
   const dl=await dlP;
   if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){$('xMsg').textContent=e&&e.code==='declined'?'保存をキャンセルしました。':'保存できませんでした（'+(e&&e.code||'error')+'）。';return false}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return true}
@@ -3305,21 +3304,13 @@ var $=function(i){return document.getElementById(i)},X=window.__TBX,S=X&&X.S;
 var css=document.createElement('style');css.textContent=
 '.shX{padding:16px;border-radius:20px;background:#ececee;color:var(--k-ink,#262d3b);scroll-margin:12px}.shX[hidden],.shX [hidden]{display:none!important}'+
 '.shX h3{margin:0;font-size:15px;line-height:1.5}.shX p{margin:0;color:var(--k-mute,#6a7183);font-size:12.5px;line-height:1.6}'+
-'.shV{display:flex;flex-direction:column;gap:8px}.shPair{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+'.shV{display:flex;flex-direction:column;gap:8px}'+
 '.mbox .shX button{min-height:44px;border:0!important;border-radius:999px!important;background:#fff!important;color:var(--k-ink,#262d3b)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;font:inherit;font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;padding:6px 12px;display:block;width:100%;text-align:center}'+
 '.mbox .shX button.pri{background:var(--k-ink,#262d3b)!important;color:#fff!important}'+
 '.mbox .shX button:focus-visible,.tbRc button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}'+
-'.shPost{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 10px;padding:14px;border-radius:16px;background:#fff}'+
-'.shAv{width:40px;height:40px;border-radius:50%;background:#d5d8df}.shNm{font-size:14px;font-weight:700;line-height:1.4}.shNm span{margin-left:6px;font-weight:500;color:var(--k-mute,#6a7183)}'+
-'.shTw{position:relative}.shTw textarea{display:block;width:100%;box-sizing:border-box;border:0;outline:0;margin:0;padding:4px 0;resize:none;background:transparent;color:var(--k-ink,#262d3b);font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;overflow:auto;max-height:176px;overflow-wrap:anywhere;word-break:break-all}'+
-'.shTw i{position:absolute;left:0;font-style:normal;top:4px;font:500 16px/1.5 "Zen Kaku Gothic New",sans-serif;color:#6a7183;pointer-events:none}'+
-'.shTw:focus-within{box-shadow:0 2px 0 #3291ff}'+
-'.shX p.shCt{text-align:right;margin:6px 0 8px;font-variant-numeric:tabular-nums}.shX p.shCt.ov{color:#c62828;font-weight:700}'+
-'.shMd{display:flex;justify-content:center;border-radius:14px;overflow:hidden;background:repeating-conic-gradient(#8f99ab 0 25%,#9ba5b6 0 50%) 0 0/24px 24px}.shMd>*{display:block;max-width:100%;max-height:300px;width:auto;height:auto}'+
-'#xDlg.shOpen #xPrev{display:none}'+
 '.tbRc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px;padding:10px 10px 10px 16px;border-radius:16px;background:#e3edff;color:var(--k-ink,#262d3b);font-size:13.5px;font-weight:700}.tbRc span{flex:1 1 190px}'+
 '.tbRc button{min-height:36px;border:0;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:13px;padding:0 14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.tbRc button.x{width:36px;padding:0;font-size:18px;background:transparent;box-shadow:none}'+
-'@media(max-width:560px){.shPair{grid-template-columns:1fr}.shPost{grid-template-columns:32px minmax(0,1fr)}.shAv{width:32px;height:32px}.shTw textarea{max-height:152px}.shMd>*{max-height:180px}#shGo{order:-1}}';
+'';
 document.head.appendChild(css);
 
 // ---- レシピURLから来た人への案内と「前の設定に戻す」（控えは先頭の __TB_PRESET__ が 'hanemoji_prev' に残す） ----
@@ -3341,63 +3332,19 @@ document.head.appendChild(css);
 
 // ---- 書き出しが終わったあとの共有（文字だけの書き出しのときだけ） ----
 var dlg=$('xDlg'),msg=$('xMsg');if(!dlg||!msg||!X)return;
-var CREDIT='動く文字: TYPE BPM https://oltostudio.jp/typebpm/',NOFONT='手持ちのフォントは含まれません';
-var NOTE={webm:'X に載せるなら、GIFか、画像と合わせたMP4がおすすめです。',png:'連番PNGは、動画に編集してから投稿してください。'};
+// 2026-12-26 DK: X の投稿まわりはいったん外し、レシピURLのコピーだけにする（前の版は share_v1_x.js）
 var box=document.createElement('section');box.className='shX';box.hidden=true;box.setAttribute('aria-labelledby','shT');
-box.innerHTML='<div class="shV" id="shA"><h3 id="shT">作ったデザインを共有しませんか？</h3><p>レシピURLを開いた人は、同じ動きと色のまま、文字だけ変えて使えます。</p>'+
- '<button type="button" class="pri" id="shX">X に投稿する</button><div class="shPair"><button type="button" id="shR">レシピURLをコピー</button><button type="button" id="shC">クレジット文をコピー（任意）</button></div>'+
- '<p class="shF" hidden>'+NOFONT+'</p><p id="shN"></p></div>'+
- '<div class="shV" id="shB" hidden><div class="shPost"><div class="shAv" aria-hidden="true"></div><div><div class="shNm" aria-hidden="true">あなたの名前<span>@yourname</span></div>'+
- '<div class="shTw"><textarea id="shTx" rows="4" spellcheck="false" aria-label="投稿文" aria-describedby="shCt"></textarea><i aria-hidden="true">ここに投稿文を書く</i></div><p class="shCt" id="shCt"></p><div class="shMd" id="shM"></div></div></div>'+
- '<p class="shF" hidden>'+NOFONT+'</p><p id="shN2" role="status"></p><div class="shPair"><button type="button" id="shBk">戻る</button><button type="button" class="pri" id="shGo">X を開く</button></div></div>';
+box.innerHTML='<div class="shV"><h3 id="shT">作ったデザインを共有しませんか？</h3><p>レシピURLを開いた人は、同じ動きと色のまま、文字だけ変えて使えます。</p>'+
+ '<button type="button" class="pri" id="shR">レシピURLをコピー</button><p class="shF" hidden>手持ちのフォントは含まれません</p></div>';
 msg.insertAdjacentElement('afterend',box);
-var A=$('shA'),B=$('shB'),tx=$('shTx'),kind='',work=null,app=null,mUrl='',raf=0;
-function cta(t){try{window.gtag&&gtag('event','cta_click',{cta_place:'export_done',cta_type:t})}catch(e){}}
-function recipe(src){return window.__TB_RECIPE?window.__TB_RECIPE(src):'https://oltostudio.jp/typebpm/'}
 function copy(v){function old(){var a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;left:-9999px';dlg.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(!ok)throw new Error('copy')}
  return (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(old)}
-function copyBtn(b,v){var l=b.dataset.l||(b.dataset.l=b.textContent);copy(v()).then(function(){b.textContent='コピーしました';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent=l},1600);b.focus({preventScroll:true})},function(){})}
-function show(){box.scrollIntoView({block:box.offsetHeight+24>dlg.querySelector('.mbox').clientHeight?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function phone(){var u=navigator.userAgent;return /Android|iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)}
-function media(on){cancelAnimationFrame(raf);raf=0;$('shM').textContent='';if(mUrl)URL.revokeObjectURL(mUrl);mUrl='';if(!on)return;
- var e;if(kind==='webm'||kind==='gif'){if(!work)return;mUrl=URL.createObjectURL(work.blob);
-  if(kind==='gif'){e=new Image();e.alt='書き出した作品'}else{e=document.createElement('video');e.muted=e.loop=e.playsInline=e.autoplay=true;e.setAttribute('aria-label','書き出した作品')}
-  e.onload=e.onloadedmetadata=function(){if(!B.hidden)show()};e.src=mUrl}
- else{var p=X.xParams(),k=Math.min(1,960/Math.max(p.W,p.H)),r=X.renderer(Math.round(p.W*k),Math.round(p.H*k)),t0=performance.now();e=r.c;e.setAttribute('role','img');e.setAttribute('aria-label','書き出した作品');
-  (function f(){r.draw((performance.now()-t0)/1000);raf=requestAnimationFrame(f)})()}
- $('shM').appendChild(e)}
-function hide(){if(!box.hidden)back();box.hidden=true}
-function open(k){kind=k;work=window.__TB_LAST||null;app=null;
- // 「アプリで共有」は実機で X に届くか確かめるまで、?apptest=1 を付けて開いたときだけ出す（DK決定 2026-12-25）
- if(/[?&]apptest=1(&|$)/.test(location.search)&&k==='gif'&&work&&phone()&&navigator.share&&navigator.canShare){try{var f=new File([work.blob],work.name,{type:'image/gif'});if(navigator.canShare({files:[f]}))app=f}catch(e){}}
- var up=/^User /.test(S.font||'');box.querySelectorAll('.shF').forEach(function(p){p.hidden=!up});
- note();A.hidden=false;B.hidden=true;box.hidden=false;requestAnimationFrame(function(){show()})}
-function note(){var n=$('shN'),m=$('shN2');n.textContent=NOTE[kind]||(app?'':'動画は自動では付きません。投稿画面で、保存したファイルを添付してください。');n.hidden=!n.textContent;
- m.textContent=NOTE[kind]||(app?'':'動画は自動では付きません。X が開いたら、保存したファイルを添付してください。');$('shGo').textContent=app?'アプリで共有':'X を開く'}
-// X の数え方: 全角は1字、半角は0.5字、URL は半角23字、絵文字は全角1字。上限は全角140字ぶん
-function weight(t){var w=0;t=t.normalize('NFC').replace(/https?:\/\/[^\s\u3000-\uffff]+/g,function(){w+=23;return ''});
- var g=window.Intl&&Intl.Segmenter?Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(t),function(x){return x.segment}):Array.from(t);
- g.forEach(function(s){if(/\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(s)){w+=2;return}Array.from(s).forEach(function(c){var o=c.codePointAt(0);w+=o<=4351||(o>=8192&&o<=8205)||(o>=8208&&o<=8223)||(o>=8242&&o<=8247)?1:2})});return w}
-function paint(){tx.nextSibling.hidden=!/^(\n|$)/.test(tx.value);tx.style.height='auto';tx.style.height=tx.scrollHeight+'px';
- var n=(280-weight(tx.value))/2,c=$('shCt');c.textContent=n<0?'全角 '+Math.ceil(-n)+' 字オーバー':'残り 全角 '+Math.floor(n)+' 字';c.classList.toggle('ov',n<0)}
-function fwd(){cta('preview_x');tx.value='\n#TYPEBPM\n'+recipe('x');note();A.hidden=true;B.hidden=false;dlg.classList.add('shOpen');media(true);paint();tx.scrollTop=0;tx.setSelectionRange(0,0);
- if(phone())$('shGo').focus({preventScroll:true});else tx.focus({preventScroll:true});show()}
-function back(){media(false);dlg.classList.remove('shOpen');var o=!B.hidden;B.hidden=true;A.hidden=false;return o}
-$('shX').addEventListener('click',fwd);
-$('shBk').addEventListener('click',function(){back();$('shX').focus({preventScroll:true});show()});
-$('shR').addEventListener('click',function(){cta('copy_recipe');copyBtn(this,function(){return recipe('recipe')})});
-$('shC').addEventListener('click',function(){cta('copy_credit');copyBtn(this,function(){return CREDIT})});
-tx.addEventListener('input',paint);
-// <a> ではなく window.open で開く（GA4 の離脱クリックの自動計測に、投稿文の入ったURLを拾わせない）
-$('shGo').addEventListener('click',function(){
- if(!app){cta('post_x');window.open('https://x.com/intent/post?text='+encodeURIComponent(tx.value),'_blank','noopener');return}
- cta('share_app');var t=tx.value.replace(/^\s+/,'');
- copy(t).then(function(){$('shN2').textContent='投稿文をコピーしました。アプリに文章が入っていないときは、貼り付けてください。'},function(){});
- navigator.share({files:[app],text:t}).catch(function(e){if(e&&e.name==='AbortError')return;app=null;note()})});
-addEventListener('keydown',function(e){if(e.key!=='Escape'||B.hidden||box.hidden||dlg.hidden)return;e.stopImmediatePropagation();if(e.isComposing)return;back();$('shX').focus({preventScroll:true})},true);
-new MutationObserver(function(){var t=msg.textContent;if(!/保存しました/.test(t)||dlg.classList.contains('icMode')||dlg.hidden)return hide();
- open(/WebM/.test(t)?'webm':/PNG/.test(t)?'png':'gif')}).observe(msg,{childList:true,characterData:true,subtree:true});
-new MutationObserver(function(){if(dlg.hidden)hide()}).observe(dlg,{attributes:true,attributeFilter:['hidden']});
+$('shR').addEventListener('click',function(){var b=this;try{window.gtag&&gtag('event','cta_click',{cta_place:'export_done',cta_type:'copy_recipe'})}catch(e){}
+ copy(window.__TB_RECIPE?window.__TB_RECIPE('recipe'):'https://oltostudio.jp/typebpm/').then(function(){b.textContent='コピーしました';clearTimeout(b._t);b._t=setTimeout(function(){b.textContent='レシピURLをコピー'},1600);b.focus({preventScroll:true})},function(){})});
+function show(){box.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+new MutationObserver(function(){if(!/保存しました/.test(msg.textContent)||dlg.classList.contains('icMode')||dlg.hidden){box.hidden=true;return}
+ box.querySelector('.shF').hidden=!/^User /.test(S.font||'');box.hidden=false;requestAnimationFrame(show)}).observe(msg,{childList:true,characterData:true,subtree:true});
+new MutationObserver(function(){if(dlg.hidden)box.hidden=true}).observe(dlg,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
