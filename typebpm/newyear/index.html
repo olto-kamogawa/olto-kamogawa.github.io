@@ -62,6 +62,11 @@ h2{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:cente
 .lv{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
 .lv li{margin:0}.lv img{display:block;width:100%;height:auto;border-radius:10px;background:#dcdce0}
 .lv p{margin:6px 2px 0;font-size:13px;color:var(--mute)}
+.mv{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mv li{margin:0}.mv video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#dcdce0}
+.mv p{margin:6px 2px 0;font-size:13px;color:var(--mute)}
+h3{font-size:16px;margin:22px 0 6px}
+.lead{margin:0 0 12px;font-size:14px}
 .st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
 .st li{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.5}
 .st .no{width:24px;height:24px;font-size:13px}
@@ -72,7 +77,7 @@ ul{padding-left:1.3em;margin:0 0 8px} li{margin:0 0 6px}
 a:focus-visible,.dl:focus-visible,.ed:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 footer{padding-top:18px;padding-bottom:32px;font:600 12px/1.4 Geist,sans-serif;letter-spacing:.08em;color:var(--mute)}
 footer p{margin:0} footer a{color:inherit}
-@media (max-width:640px){.lay{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:28% 50%}.row2 .info{grid-column:1/-1}}
+@media (max-width:640px){.mv{grid-template-columns:1fr}.lay{grid-template-columns:repeat(2,1fr)}.row2{grid-template-columns:28% 50%}.row2 .info{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.btn,.ed,.dl{transition:none}}
 </style>
 </head>
@@ -154,9 +159,24 @@ footer p{margin:0} footer a{color:inherit}
 </ul>
 <p class="note">新しい素材や動きの追加は <a href="https://x.com/OLTOgames">X（@OLTOgames）</a> で先にお知らせしています。クリスマスの動く文字は<a href="../xmas/?utm_source=newyear">こちら</a>。</p>
 </div>
-</div></section>
+</div>
+<h3 id="move">題字を動かした見本</h3>
+<p class="lead">各テンプレートの「TYPE BPMで題字を作り直す」で開く設定のままの文字を、題字の代わりに置いた見本です。</p>
+<ul class="mv">
+<li><video src="img/move_shu.mp4" poster="img/move_shu.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="朱と金 の題字を動かした見本"></video><p>朱と金　動き 011 Ripple / BPM 66</p></li>
+<li><video src="img/move_sumi.mp4" poster="img/move_sumi.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="墨と金 の題字を動かした見本"></video><p>墨と金　動き 016 Heartbeat / BPM 60</p></li>
+<li><video src="img/move_haru.mp4" poster="img/move_haru.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="春色 の題字を動かした見本"></video><p>春色　動き 001 Letter Hop / BPM 84</p></li>
+<li><video src="img/move_yoru.mp4" poster="img/move_yoru.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="夜と椿 の題字を動かした見本"></video><p>夜と椿　動き 043 Fade Blink / BPM 66</p></li>
+</ul>
+<p class="note">文字・動き・速さはTYPE BPMで変えられます。動く文字は透過WebMで書き出して、動画編集ソフトやOBSで重ねてください。グラデーション・フチ・影は付かないので、同梱の題字とは見た目が変わります。</p>
+</section>
 </main>
 <footer><p>created by OLTO KAMOGAWA ・ <a href="../?utm_source=newyear">TYPE BPM</a></p></footer>
+<script>
+// 動く見本は、画面に入ったときだけ再生する。動きを減らす設定の人には自動で再生せず、再生ボタンを出す
+(function(){var v=document.querySelectorAll('.mv video');if(!v.length)return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var q=e.target.play();if(q&&q.catch)q.catch(function(){e.target.controls=true})}else e.target.pause()})},{threshold:.25});v.forEach(function(x){io.observe(x)})})();
+</script>
 <script src="../analytics.js" data-ga="G-9BHD72N64T"></script>
 <script>
 // 素材のダウンロード・編集ボタン。GA4 の共通キー（item_id / cta_type / cta_place）で送る
