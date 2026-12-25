@@ -41,7 +41,7 @@ add(215,'Light Pen','光のペン',{seq:1,bloom:1.1,pass:[
  {buf:'seg',max:1,vs:`out vec2 q;out vec4 vc;flat out vec2 ln;void main(){vec2 c=corner();vec2 d=a0.zw-a0.xy;float L=length(d);vec2 n=d/max(L,1e-5);float w=.017;vec2 p=(c.x<0.?a0.xy:a0.zw)+n*c.x*w+vec2(-n.y,n.x)*c.y*w;
   q=vec2(c.x<0.?-w:L+w,c.y*w);ln=vec2(L,w);float hd=eio((uB-a1.z)/.95),tl0=eio((uB-uL+1.3-a1.x*.0)/1.1);float s=a1.x;float on=step(s,hd)*step(tl0,s+.0001)*step(.001,hd);float g=exp(-(hd-s)*14.)*step(hd,.999)+exp(-(s-tl0)*20.)*step(.001,tl0)*step(tl0,.999);
   gl_Position=on>.5?clip(p):vec4(9.,9.,9.,1.);vc=vec4(mix(lc(a1.z),vec3(1),cl(g)),.75+2.*g);}`,
-  fs:`in vec2 q;in vec4 vc;flat in vec2 ln;out vec4 o;void main(){float x=q.x-clamp(q.x,0.,ln.x);float d=length(vec2(x,q.y));float c=smoothstep(.0026,.0012,d);float gl=exp(-d*d*42000.)*.16*vc.a*smoothstep(ln.y,ln.y*.6,d);vec3 k=mix(vc.rgb,vec3(1),.55)*c*.55+vc.rgb*gl;o=vec4(k,max(k.r,max(k.g,k.b)));}`}]});
+  fs:`in vec2 q;in vec4 vc;flat in vec2 ln;out vec4 o;void main(){float x=q.x-clamp(q.x,0.,ln.x);float d=length(vec2(x,q.y));float c=smoothstep(.0026,.0012,d);float gl=exp(-d*d*42000.)*.16*vc.a*smoothstep(ln.y,ln.y*.6,d);vec3 k=mix(vc.rgb,vec3(1),.42)*c*1.0+vc.rgb*gl*2.4;o=vec4(k,max(k.r,max(k.g,k.b)));}`}]});
 
 add(232,'Unravel','直線から文字',{seq:1,bloom:.18,pass:[
  {fs:FO+`void main(){vec4 t=tx(v);vec3 l=lt(v);float u=uB-l.x;float a=smoothstep(1.0,1.45,u)*(1.-smoothstep(uL-1.75,uL-1.45,uB));float k=fil(-t.g)*a;o=vec4(lc(l.x)*k,k);}`},
