@@ -3357,7 +3357,8 @@ function media(on){cancelAnimationFrame(raf);raf=0;$('shM').textContent='';if(mU
  $('shM').appendChild(e)}
 function hide(){if(!box.hidden)back();box.hidden=true}
 function open(k){kind=k;work=window.__TB_LAST||null;app=null;
- if(k==='gif'&&work&&phone()&&navigator.share&&navigator.canShare){try{var f=new File([work.blob],work.name,{type:'image/gif'});if(navigator.canShare({files:[f]}))app=f}catch(e){}}
+ // 「アプリで共有」は実機で X に届くか確かめるまで、?apptest=1 を付けて開いたときだけ出す（DK決定 2026-12-25）
+ if(/[?&]apptest=1(&|$)/.test(location.search)&&k==='gif'&&work&&phone()&&navigator.share&&navigator.canShare){try{var f=new File([work.blob],work.name,{type:'image/gif'});if(navigator.canShare({files:[f]}))app=f}catch(e){}}
  var up=/^User /.test(S.font||'');box.querySelectorAll('.shF').forEach(function(p){p.hidden=!up});
  note();A.hidden=false;B.hidden=true;box.hidden=false;requestAnimationFrame(function(){show()})}
 function note(){var n=$('shN'),m=$('shN2');n.textContent=NOTE[kind]||(app?'':'動画は自動では付きません。投稿画面で、保存したファイルを添付してください。');n.hidden=!n.textContent;
