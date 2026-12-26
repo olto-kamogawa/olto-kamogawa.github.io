@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星空の配信画面 色合わせシミュレーター</title>
+<meta name="description" content="OBS用の配信画面素材「星空の配信画面」を、パーツごとに9色から選んで組み合わせを試せるページです。待機・雑談・ゲームの3画面の見え方と、使うファイル名が分かります。">
+<link rel="canonical" href="https://oltostudio.jp/star-screen-simulator/">
+<meta name="theme-color" content="#ECEFF7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OLTO STUDIO">
+<meta property="og:title" content="星空の配信画面 色合わせシミュレーター">
+<meta property="og:description" content="OBS用の配信画面素材「星空の配信画面」を、パーツごとに9色から選んで組み合わせを試せるページです。待機・雑談・ゲームの3画面の見え方と、使うファイル名が分かります。">
+<meta property="og:url" content="https://oltostudio.jp/star-screen-simulator/">
+<meta property="og:image" content="https://oltostudio.jp/star-screen-simulator/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --bg: #ECEFF7; --panel: #FFFFFF; --ink: #2B3352; --sub: #5D6785; --line: #D3D9E8; --navy: #2A3365; --gold: #FFF3D2; }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 500 15px/1.6 "Zen Kaku Gothic New", "BIZ UDPGothic", "Yu Gothic UI", "Hiragino Sans", sans-serif; overflow-x: clip; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #4E67D8; outline-offset: 2px; }
+header, main { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+header { padding-top: 24px; padding-bottom: 16px; }
+h1 { font-size: 26px; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+h1 span { display: inline-block; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 592px; gap: 24px; align-items: start; }
+
+.left { position: sticky; top: 16px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { flex: 1; min-height: 44px; border-radius: 10px 10px 0 0; background: #DCE2F0; color: var(--sub); font-weight: 700; }
+.tabs [aria-selected="true"] { background: var(--navy); color: #fff; }
+.stage { position: relative; background: var(--navy); padding: 8px; border-radius: 0 0 10px 10px; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #14161c; border-radius: 4px; }
+.hole { position: absolute; left: 39.5%; top: 43%; transform: translate(-50%, -50%); color: #9AA5C6; font-size: 14px; pointer-events: none; white-space: nowrap; }
+.wait { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+[hidden] { display: none !important; }
+
+.panel { background: var(--panel); border-radius: 10px; padding: 16px 16px 20px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(9, 38px); align-items: center; border-top: 1px solid var(--line); padding: 5px 0; }
+.row b { display: block; font-weight: 700; line-height: 1.4; }
+.row small { display: block; font-size: 13px; line-height: 1.4; color: var(--sub); overflow-wrap: anywhere; }
+.row > div { padding-right: 8px; }
+.sw { height: 44px; display: grid; justify-items: center; align-items: center; border-radius: 10px; }
+.sw i { display: block; width: 34px; height: 34px; border-radius: 50%; padding: 2px; border: 2px solid transparent; }
+.sw svg { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 1px #2b335233; }
+.sw:hover i { border-color: #AEB9D8; }
+.sw[aria-checked="true"] i { border-color: var(--navy); padding: 2px; border-width: 3px; }
+.all { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-bottom: 14px; }
+.all b { grid-column: 1 / -1; }
+.all button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; border: 1px solid #A9B4D2; border-radius: 20px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.all button:hover { background: #EEF1FA; }
+.all svg { width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 1px #2b335233; }
+.kind { display: flex; gap: 6px; grid-column: 1 / -1; padding: 4px 0 4px; }
+.kind button { min-height: 40px; padding: 6px 14px; border-radius: 8px; border: 1px solid #A9B4D2; font-weight: 700; }
+.kind button[aria-checked="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+main { padding-bottom: 32px; }
+.notes { color: var(--sub); font-size: 14px; padding: 12px 0 0 1.2em; }
+.notes a { color: #3447A8; font-weight: 700; }
+@media (max-width: 1040px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .left { display: contents; } .notes { order: 3; max-width: 700px; width: 100%; margin: 0 auto; }
+  .view { position: sticky; top: 0; z-index: 2; background: var(--bg); padding-bottom: 4px; max-width: 720px; width: 100%; margin: 0 auto; }
+  .panel { max-width: 720px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  header, main { padding-left: 12px; padding-right: 12px; }
+  header { padding-top: 16px; padding-bottom: 10px; } h1 { font-size: 21px; }
+  .stage { padding: 4px; } .hole { font-size: 12px; }
+  .panel { padding: 12px; }
+  .all { gap: 6px; } .all button { flex-direction: column; justify-content: center; gap: 3px; min-height: 60px; padding: 6px 0; border-radius: 12px; font-size: 11px; font-feature-settings: "palt"; }
+  .row { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .row > div { grid-column: 1 / -1; padding: 2px 0 0; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+}
+@media (max-height: 560px) { .view { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>星空の配信画面</span> <span>色合わせシミュレーター</span></h1>
+</header>
+<main>
+  <div class="left">
+  <section class="view" aria-label="見え方">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="stage">
+      <canvas id="cv" width="960" height="540" role="img" aria-label="選んだ色を重ねた画面"></canvas>
+      <div class="hole" id="hole" hidden>ここにゲーム画面が入ります</div>
+      <div class="wait" id="wait">読み込んでいます</div>
+    </div>
+  </section>
+    <ul class="notes">
+      <li>表示しているのは縮小した見本です。素材は1920×1080です。</li>
+      <li>素材のページ：<a href="https://olto-kamogawa.booth.pm/items/9482527">星空の配信画面（BOOTH）</a></li>
+    </ul>
+  </div>
+  <section class="panel" aria-label="色えらび">
+    <div id="rows"></div>
+  </section>
+</main>
+<script src="app.js?v=8e59e2cb"></script>
+<script src="analytics.js?v=76f92a58" data-ga="G-9BHD72N64T"></script>
+</body>
+</html>
