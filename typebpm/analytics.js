@@ -77,6 +77,13 @@
 			r = settings();
 			r.format = p.kind === 'live' ? 'copy-obs' : 'copy-share';
 			r.res = r.fps = r.beats = r.bg = r.quality = '';
+		} else if (name === 'tb_font_promo') {
+			// 書体一覧の上の紹介枠（BOOTHへのリンク）が押された回数（2026-12-31）。形式の列は font-promo、画質の列に free / paid
+			r = settings();
+			r.format = 'font-promo';
+			r.font = String(p.font || '').slice(0, 60);
+			r.res = r.fps = r.beats = r.bg = '';
+			r.quality = p.free === '1' ? 'free' : 'paid';
 		} else {
 			var q = new URLSearchParams(location.search), t = String(p.text || '').trim(), f = String(p.font || '');
 			r = {
@@ -92,7 +99,7 @@
 	}
 	var gtag0 = window.gtag;
 	window.gtag = function (a, b, c) {
-		if (a === 'event' && (b === 'tb_url_copy' || b === 'tb_live')) { try { urlLog(b, c || {}); } catch (e) {} }
+		if (a === 'event' && (b === 'tb_url_copy' || b === 'tb_live' || b === 'tb_font_promo')) { try { urlLog(b, c || {}); } catch (e) {} }
 		return gtag0.apply(this, arguments);
 	};
 
